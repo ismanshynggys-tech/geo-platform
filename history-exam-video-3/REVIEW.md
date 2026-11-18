@@ -17,6 +17,13 @@
 - Looked at: snapshots of every scene at the answer and reveal moments, plus the transitions.
 - **Not heard.** Nobody listened to the narration or the music; only pitch and length were measured.
 
+## Delivered file
+- `renders/Qazaqstan-tarihy-3-nuska.mp4`: 3:00, 1920×1080, 30 fps, H.264 at 3.6 Mbit/s two-pass plus AAC 160k, 85 MB.
+- The master render is not committed.
+- Mix measured −15.2 LUFS integrated, peak −1.7 dBFS.
+- Capture took 7 min 39 s with 3 workers (screenshot capture, software GL).
+- Frames pulled from the delivered MP4 at each scene's answer or reveal moment match the pre-render snapshots.
+
 ## Weakest shots / with more time
 - In the tör scene the people stand in a row facing us rather than turning to the seat.
 - The figures are cut-outs. Only the camera, parallax, walking bobs, the lark's wings, the dombra hand-over, the palm and the fire glow move.

@@ -1,0 +1,6 @@
+.hyperframes/
+art/out-svg/
+renders/*.log
+renders/work-*/
+renders/.*
+node_modules/

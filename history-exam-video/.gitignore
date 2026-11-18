@@ -3,4 +3,5 @@ art/out-svg/
 renders/*.log
 renders/work-*/
 renders/.*
+renders/tarih-1-nuska.mp4
 node_modules/

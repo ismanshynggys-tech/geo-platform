@@ -33,6 +33,12 @@
 - The Piper voice (VITS, x-low/high training on KazakhTTS) is clear but less expressive than a human narrator or the person's ElevenLabs "documentary narrator" voice. To re-voice, synthesise the chunks in `assets/voice/script.json`, run `tools/voice_process.py`, then `tools/gen.mjs` and `tools/sound.py`.
 - The child's palm (essay ending) is the least convincing drawing.
 
+## Delivered file
+- `renders/Qazaqstan-tarihy-1-nuska.mp4`: 3:00.0, 1920×1080, 30 fps, H.264 at 3.6 Mbit/s two-pass plus AAC 160k, 85 MB.
+- The master render (`renders/tarih-1-nuska.mp4`, 559 MB, quality "delivery") is not committed.
+- Rendered mix measured −15.2 LUFS integrated, LRA 7.1 LU, peak −1.0 dBFS.
+- Capture took 11 min 10 s with 3 workers (screenshot capture, software GL).
+
 ## Rendering note
 - This container has no GPU and its Chrome lacks BeginFrame, so the render uses screenshot capture with software GL.
 - That costs about 0.5 s per frame per worker. Progress shows in `renders/render.log` only at the 30/60/120/240 s heartbeats, so a render that reads "framesCompleted: 0" for the first minutes is still working.

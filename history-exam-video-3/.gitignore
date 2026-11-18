@@ -1,0 +1,7 @@
+.hyperframes/
+art/out-svg/
+renders/*.log
+renders/work-*/
+renders/.*
+renders/*-master.mp4
+node_modules/

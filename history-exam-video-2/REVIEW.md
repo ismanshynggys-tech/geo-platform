@@ -18,6 +18,12 @@
 - Looked at: snapshots of every scene at the answer and reveal moments, plus the transitions.
 - **Not heard.** Nobody listened to the narration or the music; only pitch and length were measured.
 
+## Delivered file
+- `renders/Qazaqstan-tarihy-2-nuska.mp4`: 3:00, 1920×1080, 30 fps, H.264 at 3.6 Mbit/s two-pass plus AAC 160k, 85 MB.
+- The master render is not committed.
+- Mix measured −15.2 LUFS integrated, peak −1.5 dBFS.
+- Capture took 12 min 31 s with 3 workers (screenshot capture, software GL).
+
 ## Weakest shots / with more time
 - Test 3: the right-hand riders sit partly under the question card.
 - The figures are cut-outs. Only the camera, parallax, walking bobs, the strumming hand and the fire glow move.

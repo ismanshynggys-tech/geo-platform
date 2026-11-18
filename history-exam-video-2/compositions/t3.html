@@ -1,0 +1,92 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+.q { font-weight: 800; font-size: 41px; line-height: 1.24; margin: 14px 0 26px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.opt { position: relative; font-weight: 700; font-size: 32px; line-height: 1.2; padding: 12px 64px 12px 14px; }
+.opt .hl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14px; background: rgba(79, 143, 191, 0.24); }
+.opt .tx { position: relative; }
+.opt .L { font-weight: 800; color: #7a3d26; margin-right: 8px; }
+.opt .tick { position: absolute; right: 4px; top: 50%; width: 58px; height: 58px; margin-top: -34px; overflow: visible; }
+.sent { font-weight: 800; font-size: 40px; line-height: 1.32; margin: 10px 0 0; }
+.ans { position: relative; }
+.ans .w { opacity: 0; color: #2f6b98; }
+.ans .dl { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px dotted rgba(122, 61, 38, 0.75); }
+.dz { display: inline-block; width: 0; position: relative; }
+.dz .dots { position: absolute; left: 6px; bottom: -6px; font-weight: 800; font-size: 46px; color: #7a3d26; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="t3" data-width="1920" data-height="1080">
+
+    <div class="cam" id="t3-cam">
+      <img class="lay" id="t3-plate" src="assets/art/t3h_plate.jpg" alt="" style="width:2400px; height:1350px;" />
+      <div class="lay" id="t3-lw" style="width:2400px; height:1350px;"><img class="lay" id="t3-left" src="assets/art/t3h_left.png" alt="" style="width:2400px; height:1350px;" /></div>
+      <div class="lay" id="t3-rw" style="width:2400px; height:1350px;"><img class="lay" id="t3-right" src="assets/art/t3h_right.png" alt="" style="width:2400px; height:1350px;" /></div>
+      <div class="lay" id="t3-zw" style="width:2400px; height:1350px;"><img class="lay" id="t3-zh" src="assets/art/t3h_zhyrau.png" alt="" style="width:2400px; height:1350px;" /></div>
+      <img class="lay" id="t3-fg" src="assets/art/t3h_fg.png" alt="" style="width:2400px; height:1350px;" />
+    </div>
+    <div class="card" id="t3-card" style="left:872px; top:150px; width:900px; height:600px;">
+      <img class="bg" src="assets/art/card_test.png" alt="" />
+      <div class="in" style="left:62px; top:58px; width:776px;">
+        <div class="tag" id="t3-tag">3-тест</div>
+        <p class="q" id="t3-q">XVIII ғасырдағы жыраулар поэзиясының негізгі идеяларының бірі қандай?</p>
+        <div class="opts">
+          <div class="opt" id="t3-o0"><span class="tx"><span class="L">А)</span>Зауыт өндірісін дамыту</span></div>
+          <div class="opt" id="t3-o1"><span class="tx"><span class="L">В)</span>Теміржол құрылысын жеделдету</span></div>
+          <div class="opt" id="t3-o2"><span class="tx"><span class="L">С)</span>Қалалық басқаруды өзгерту</span></div>
+          <div class="opt" id="t3-o3"><div class="hl" id="t3-hl"></div><span class="tx"><span class="L">D)</span>Ел бірлігі мен жерді қорғау</span><svg class="tick" viewBox="0 0 60 60"><path id="t3-tick" d="M7,33 C13,38 18,44 22,51 C30,34 40,19 55,7" pathLength="1" stroke="#2f6b98" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1.1" stroke-dashoffset="1.02" opacity="0"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#t3-cam", { transformOrigin: "0 0", scale: 0.802, x: 0, y: 0 }, 0);
+      tl.to("#t3-cam", { ...{"scale":0.88,"x":0,"y":-108}, duration: 15.5, ease: "sine.inOut" }, 0.5);
+      // riders from two sides come up the hill and stop to listen
+      tl.fromTo("#t3-lw", { x: -620 }, { x: 0, duration: 3.0, ease: "power2.out" }, 0.2);
+      tl.fromTo("#t3-left", { y: 0 }, { y: -7, duration: 0.25, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.2);
+      tl.fromTo("#t3-rw", { x: 700 }, { x: 0, duration: 3.2, ease: "power2.out" }, 0.45);
+      tl.fromTo("#t3-right", { y: 0 }, { y: -7, duration: 0.27, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.45);
+      tl.set("#t3-zw", { transformOrigin: "570px 1060px" }, 0);
+      tl.fromTo("#t3-zw", { rotation: -0.7 }, { rotation: 0.7, duration: 1.1, ease: "sine.inOut", repeat: 13, yoyo: true }, 0);
+
+      tl.fromTo("#t3-card", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 1.2);
+      tl.fromTo("#t3-card .opt", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.09 }, 1.5);
+      tl.fromTo("#t3-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 7.87);
+      tl.set("#t3-tick", { opacity: 1 }, 7.903);
+      tl.fromTo("#t3-tick", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, 7.903);
+      tl.to("#t3-card", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 14.6);
+      window.__timelines["t3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,103 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+.q { font-weight: 800; font-size: 41px; line-height: 1.24; margin: 14px 0 26px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.opt { position: relative; font-weight: 700; font-size: 32px; line-height: 1.2; padding: 12px 64px 12px 14px; }
+.opt .hl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14px; background: rgba(79, 143, 191, 0.24); }
+.opt .tx { position: relative; }
+.opt .L { font-weight: 800; color: #7a3d26; margin-right: 8px; }
+.opt .tick { position: absolute; right: 4px; top: 50%; width: 58px; height: 58px; margin-top: -34px; overflow: visible; }
+.sent { font-weight: 800; font-size: 40px; line-height: 1.32; margin: 10px 0 0; }
+.ans { position: relative; }
+.ans .w { opacity: 0; color: #2f6b98; }
+.ans .dl { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px dotted rgba(122, 61, 38, 0.75); }
+.dz { display: inline-block; width: 0; position: relative; }
+.dz .dots { position: absolute; left: 6px; bottom: -6px; font-weight: 800; font-size: 46px; color: #7a3d26; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+
+    <div class="fill" id="s3-a">
+      <div class="cam" id="s3-acam">
+        <img class="lay" id="s3-aplate" src="assets/art/orda_plate.jpg" alt="" style="width:2400px; height:1350px;" />
+        <img class="lay" id="s3-amid" src="assets/art/orda_mid.png" alt="" style="width:2400px; height:1350px;" />
+        <div class="lay" id="s3-rw" style="width:2400px; height:1350px;"><img class="lay" id="s3-riders" src="assets/art/s3_riders.png" alt="" style="width:2400px; height:1350px;" /></div>
+      </div>
+      <div class="cam" id="s3-ycam"><img class="lay" id="s3-young" src="assets/art/s3_young.png" alt="" style="width:2400px; height:1350px;" /></div>
+    </div>
+    <div class="fill" id="s3-b" style="opacity:0;">
+      <div class="cam" id="s3-bcam">
+        <img class="lay" id="s3-bplate" src="assets/art/s3_plate.jpg" alt="" style="width:2400px; height:1350px;" />
+        <div class="lay" id="s3-zw" style="width:2400px; height:1350px;"><img class="lay" id="s3-old" src="assets/art/s3_zhyrau.png" alt="" style="width:2400px; height:1350px;" /></div>
+        <img class="lay" id="s3-youths" src="assets/art/s3_youths.png" alt="" style="width:2400px; height:1350px;" />
+      </div>
+    </div>
+    <div class="fill" id="s3-years" data-layout-allow-occlusion style="background:#efe4cc; opacity:0;"></div>
+    <div id="s3-yt" style="position:absolute; left:0; right:0; top:500px; text-align:center; font-family:'CaveatKZ'; font-weight:700; font-size:88px; color:#7a3d26; opacity:0;">жылдар өтті…</div>
+    <div class="card" id="s3-card" style="left:180px; top:92px; width:1560px; height:330px;">
+      <img class="bg" src="assets/art/card_sentence.png" alt="" />
+      <div class="in" style="left:70px; top:46px; width:1420px;">
+        <div class="tag">3-сөйлем</div>
+        <p class="sent">Жырауларды тарихи оқиғалардың куәгері деп атауға болады, себебі <span class="dz"><span class="dots" id="s3-dots">…</span></span><span class="ans" id="s3-ans"><span class="dl" id="s3-dl"></span><span class="w">олар</span> <span class="w">өздері</span> <span class="w">өмір</span> <span class="w">сүрген</span> <span class="w">кезеңдегі</span> <span class="w">оқиғаларды,</span> <span class="w">елдің</span> <span class="w">жағдайын</span> <span class="w">және</span> <span class="w">батырлардың</span> <span class="w">ерлігін</span> <span class="w">шығармаларында</span> <span class="w">бейнеледі.</span></span></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set(["#s3-acam", "#s3-ycam", "#s3-bcam"], { transformOrigin: "0 0" }, 0);
+      // the riders come home while the young zhyrau watches
+      tl.fromTo("#s3-acam", {"scale":0.9,"x":-210,"y":-135}, { ...{"scale":1,"x":-290,"y":-270}, duration: 11.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s3-ycam", { scale: 0.86, x: 0, y: 0 }, { scale: 0.9, x: -40, y: -10, duration: 11.4, ease: "sine.inOut" }, 0);
+      tl.set("#s3-rw", { transformOrigin: "1300px 920px" }, 0);
+      tl.fromTo("#s3-rw", { scale: 0.75, x: 260, y: -30 }, { scale: 1.12, x: -120, y: 30, duration: 11.4, ease: "none" }, 0);
+      tl.fromTo("#s3-riders", { y: 0 }, { y: -6, duration: 0.24, ease: "sine.inOut", repeat: 45, yoyo: true }, 0);
+      // years pass
+      tl.fromTo("#s3-years", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.in" }, 10.9);
+      tl.fromTo("#s3-yt", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, 11.2);
+      tl.set("#s3-a", { opacity: 0 }, 11.5);
+      tl.set("#s3-b", { opacity: 1 }, 11.5);
+      tl.to("#s3-yt", { opacity: 0, filter: "blur(6px)", duration: 0.25 }, 12.4);
+      tl.to("#s3-years", { opacity: 0, duration: 0.6, ease: "power1.out" }, 12.5);
+      tl.fromTo("#s3-bcam", {"scale":0.9,"x":-120,"y":-135}, { ...{"scale":0.96,"x":-192,"y":-216}, duration: 11.6, ease: "sine.inOut" }, 11.4);
+      tl.set("#s3-zw", { transformOrigin: "1200px 1130px" }, 0);
+      tl.fromTo("#s3-zw", { rotation: -0.7 }, { rotation: 0.7, duration: 1.1, ease: "sine.inOut", repeat: 9, yoyo: true }, 11.4);
+
+      tl.fromTo("#s3-card", { opacity: 0, y: -22, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.8);
+      tl.to("#s3-dots", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in" }, 6.374);
+      tl.to("#s3-dl", { opacity: 0, duration: 0.3 }, 6.374);
+      tl.fromTo("#s3-ans .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.07 }, 6.414);
+      tl.to("#s3-card", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 22);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

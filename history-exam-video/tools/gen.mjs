@@ -20,7 +20,7 @@ export const SCENES = {
   s1: { start: 53, dur: 22, vo: 1.4 },
   s2: { start: 75, dur: 22, vo: 1.4 },
   s3: { start: 97, dur: 23, vo: 2.4 },
-  essay: { start: 120, dur: 60, vo: 1.4 },
+  essay: { start: 120, dur: 60, vo: 1.0 },
 };
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const at = (scene, chunk) => r3(SCENES[scene].vo + T[scene].chunks.find((c) => c.id === chunk).start);
@@ -375,7 +375,10 @@ ${sentenceCardJs("s3", 1.0, tA, 21.8)}`;
 // ===================== ESSAY =====================
 function essay() {
   const S = (id) => at("essay", id);
-  const A = { s: 0, e: 8.4 }, B = { s: 8.4, e: 18.4 }, C = { s: 18.4, e: 32.3 }, D = { s: 32.3, e: 43.7 }, E = { s: 43.7, e: 50.5 }, Fh = { s: 50.5, e: 54.6 };
+  // shot boundaries follow the narration: each argument's picture arrives just before its first word
+  const bS = r3(S("e1a") - 0.5), cS = r3(S("e2a") - 0.35), dS = r3(S("e3a") - 0.45), eS = r3(S("e4a") - 0.35), fS = r3(S("e4b") - 0.2);
+  const A = { s: 0, e: bS }, B = { s: bS, e: cS }, C = { s: cS, e: dS }, D = { s: dS, e: eS }, E = { s: eS, e: fS }, Fh = { s: fS, e: r3(fS + 3.3) };
+  const titleOut = r3(end("essay", "e_title") + 0.2);
   const html = `
     <div class="fill shot" id="e-a">
       <div class="cam" id="e-a-cam">${img("e-a-plate", "e_steppe.jpg", 2400, 1350)}${img("e-a-fg", "e_steppe_fg.png", 2400, 1350)}</div>
@@ -431,35 +434,35 @@ function essay() {
       tl.set(["#e-a-cam", "#e-b-cam", "#e-c-cam", "#e-d-cam", "#e-e-cam", "#e-f-cam", "#e-f-pcam", "#e-g-cam"], { transformOrigin: "0 0" }, 0);
       tl.set(["#e-wipe1", "#e-wipe2"], { x: 1920 }, 0);
       // A — wide steppe under the title
-      tl.fromTo("#e-a-cam", { scale: 0.802, x: 0, y: 0 }, { ...${J(cam(0.86, 960, 560, 1200, 700))}, duration: 8.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#e-a-cam", { scale: 0.802, x: 0, y: 0 }, { ...${J(cam(0.86, 960, 560, 1200, 700))}, duration: ${r3(B.s + 0.2)}, ease: "sine.inOut" }, 0);
       tl.fromTo("#e-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.9);
-      tl.to("#e-title", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 7.75);
-      tl.fromTo("#e-strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 8.05);
+      tl.to("#e-title", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, ${titleOut});
+      tl.fromTo("#e-strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, ${r3(B.s - 0.35)});
       // A -> B wash wipe; B — the herds on the pasture (thesis)
-      ${wipe("e-wipe1", 7.85)}
+      ${wipe("e-wipe1", r3(B.s - 0.55))}
       ${hide("e-a", B.s)} ${show("e-b", B.s)}
-      tl.fromTo("#e-b-cam", ${J(cam(1.15, 960, 600, 760, 980))}, { ...${J(cam(1.15, 960, 600, 1060, 980))}, duration: 10.3, ease: "sine.inOut" }, ${B.s});
+      tl.fromTo("#e-b-cam", ${J(cam(1.15, 960, 600, 760, 980))}, { ...${J(cam(1.15, 960, 600, 1060, 980))}, duration: ${r3(B.e - B.s + 0.3)}, ease: "sine.inOut" }, ${B.s});
 ${tag(1, r3(B.s + 0.4), r3(B.e - 0.3))}
       // B -> C dissolve; C — the fort across the migration route (argument 1)
       ${show("e-c", r3(C.s - 0.35), 0.35)} ${hide("e-b", C.s)}
       tl.set("#e-c-cam", { scale: 0.802, x: 0, y: 0 }, ${r3(C.s - 0.35)});
-      tl.to("#e-c-cam", { ...${J(cam(1.02, 960, 600, 1250, 900))}, duration: 13.6, ease: "sine.inOut" }, ${C.s});
+      tl.to("#e-c-cam", { ...${J(cam(1.02, 960, 600, 1250, 900))}, duration: ${r3(C.e - C.s)}, ease: "sine.inOut" }, ${C.s});
 ${tag(2, r3(C.s + 0.3), r3(C.e - 0.3))}
       // C -> D wash wipe; D — herders who cannot cross the Zhaiyk (argument 2)
       ${wipe("e-wipe2", r3(C.e - 0.55))}
       ${hide("e-c", D.s)} ${show("e-d", D.s)}
-      tl.fromTo("#e-d-cam", ${J(cam(0.9, 960, 560, 2900, 1000, 3600))}, { ...${J(cam(0.95, 960, 560, 3060, 1000, 3600))}, duration: 11.6, ease: "sine.inOut" }, ${D.s});
+      tl.fromTo("#e-d-cam", ${J(cam(0.9, 960, 560, 2900, 1000, 3600))}, { ...${J(cam(0.95, 960, 560, 3060, 1000, 3600))}, duration: ${r3(D.e - D.s)}, ease: "sine.inOut" }, ${D.s});
 ${tag(3, r3(D.s + 0.4), r3(D.e - 0.3))}
       // D -> E dip through paper; E — a poor camp (conclusion)
       tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in" }, ${r3(D.e - 0.3)});
       ${hide("e-d", E.s)} ${show("e-e", E.s)}
       tl.to("#e-dip", { opacity: 0, duration: 0.45, ease: "power1.out" }, ${E.s});
-      tl.fromTo("#e-e-cam", { scale: 0.802, x: 0, y: 0 }, { ...${J(cam(0.92, 960, 600, 1200, 900))}, duration: 7.2, ease: "sine.inOut" }, ${E.s});
+      tl.fromTo("#e-e-cam", { scale: 0.802, x: 0, y: 0 }, { ...${J(cam(0.92, 960, 600, 1200, 900))}, duration: ${r3(E.e - E.s + 0.4)}, ease: "sine.inOut" }, ${E.s});
 ${tag(4, r3(E.s + 0.4), 58.7)}
       // E -> F soft dissolve; F — a child's palm full of steppe grass
       ${show("e-f", r3(Fh.s - 0.3), 0.6)}
-      tl.fromTo("#e-f-cam", { scale: 0.802, x: 0, y: 0 }, { scale: 0.84, x: -40, y: -20, duration: 4.6, ease: "sine.inOut" }, ${r3(Fh.s - 0.3)});
-      tl.fromTo("#e-f-pcam", { scale: 0.8, x: 0, y: 40 }, { scale: 0.86, x: -60, y: -10, duration: 4.2, ease: "sine.inOut" }, ${r3(Fh.s - 0.3)});
+      tl.fromTo("#e-f-cam", { scale: 0.802, x: 0, y: 0 }, { scale: 0.84, x: -40, y: -20, duration: ${r3(Fh.e - Fh.s + 0.5)}, ease: "sine.inOut" }, ${r3(Fh.s - 0.3)});
+      tl.fromTo("#e-f-pcam", { scale: 0.8, x: 0, y: 40 }, { scale: 0.86, x: -60, y: -10, duration: ${r3(Fh.e - Fh.s + 0.1)}, ease: "sine.inOut" }, ${r3(Fh.s - 0.3)});
       // G — out of the palm into the wide steppe
       ${show("e-g", r3(Fh.e - 0.2), 0.9)}
       tl.to("#e-f-pcam", { scale: 1.6, x: -820, y: 520, duration: 1.1, ease: "power2.in" }, ${r3(Fh.e - 0.2)});

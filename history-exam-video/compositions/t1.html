@@ -71,19 +71,19 @@
 
       tl.set("#t1-cam", { transformOrigin: "0 0", ...{"scale":1.45,"x":-933.6,"y":-765.9} }, 0);
       tl.fromTo("#t1-dip", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
-      tl.to("#t1-cam", { ...{"scale":1.5,"x":-982,"y":-813}, duration: 7.375, ease: "sine.inOut" }, 0);
+      tl.to("#t1-cam", { ...{"scale":1.5,"x":-982,"y":-813}, duration: 7.212, ease: "sine.inOut" }, 0);
       // on the answer the camera rises from the khan's hand to his face
-      tl.to("#t1-cam", { ...{"scale":1,"x":-780,"y":-130}, duration: 1.45, ease: "power2.inOut" }, 7.475);
-      tl.to("#t1-cam", { ...{"scale":1.04,"x":-830,"y":-151.2}, duration: 6.025, ease: "sine.inOut" }, 8.925);
+      tl.to("#t1-cam", { ...{"scale":1,"x":-780,"y":-130}, duration: 1.45, ease: "power2.inOut" }, 7.312);
+      tl.to("#t1-cam", { ...{"scale":1.04,"x":-830,"y":-151.2}, duration: 6.188, ease: "sine.inOut" }, 8.762);
       // into the paper of the letter
       tl.to("#t1-cam", { ...{"scale":50,"x":-50290,"y":-44860}, duration: 1.0, ease: "power3.in" }, 14.95);
       tl.fromTo("#t1-paper", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in" }, 15.66);
 
       tl.fromTo("#t1-card", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.45);
       tl.fromTo("#t1-card .opt", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.09 }, 0.75);
-      tl.fromTo("#t1-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 7.475);
-      tl.set("#t1-tick", { opacity: 1 }, 7.508);
-      tl.fromTo("#t1-tick", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, 7.508);
+      tl.fromTo("#t1-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 7.312);
+      tl.set("#t1-tick", { opacity: 1 }, 7.345);
+      tl.fromTo("#t1-tick", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, 7.345);
       tl.to("#t1-card", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 14.8);
       window.__timelines["t1"] = tl;
     })();

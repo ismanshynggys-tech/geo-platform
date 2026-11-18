@@ -96,47 +96,47 @@
       tl.set(["#e-a-cam", "#e-b-cam", "#e-c-cam", "#e-d-cam", "#e-e-cam", "#e-f-cam", "#e-f-pcam", "#e-g-cam"], { transformOrigin: "0 0" }, 0);
       tl.set(["#e-wipe1", "#e-wipe2"], { x: 1920 }, 0);
       // A — wide steppe under the title
-      tl.fromTo("#e-a-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.86,"x":-72,"y":-42}, duration: 8.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#e-a-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.86,"x":-72,"y":-42}, duration: 7.878, ease: "sine.inOut" }, 0);
       tl.fromTo("#e-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.9);
-      tl.to("#e-title", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 7.75);
-      tl.fromTo("#e-strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 8.05);
+      tl.to("#e-title", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 7.578);
+      tl.fromTo("#e-strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 7.328);
       // A -> B wash wipe; B — the herds on the pasture (thesis)
-      tl.fromTo("#e-wipe1", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 7.85);
-      tl.to("#e-a", { opacity: 0, duration: 0.01 }, 8.4); tl.fromTo("#e-b", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 8.4);
-      tl.fromTo("#e-b-cam", {"scale":1.15,"x":0,"y":-472.5}, { ...{"scale":1.15,"x":-259,"y":-472.5}, duration: 10.3, ease: "sine.inOut" }, 8.4);
+      tl.fromTo("#e-wipe1", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 7.128);
+      tl.to("#e-a", { opacity: 0, duration: 0.01 }, 7.678); tl.fromTo("#e-b", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.678);
+      tl.fromTo("#e-b-cam", {"scale":1.15,"x":0,"y":-472.5}, { ...{"scale":1.15,"x":-259,"y":-472.5}, duration: 12.213, ease: "sine.inOut" }, 7.678);
 
-      tl.fromTo("#e-tag1", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.8);
-      tl.to("#e-tag1", { opacity: 0, duration: 0.25 }, 18.1);
+      tl.fromTo("#e-tag1", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.078);
+      tl.to("#e-tag1", { opacity: 0, duration: 0.25 }, 19.291);
       // B -> C dissolve; C — the fort across the migration route (argument 1)
-      tl.fromTo("#e-c", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 18.05); tl.to("#e-b", { opacity: 0, duration: 0.01 }, 18.4);
-      tl.set("#e-c-cam", { scale: 0.802, x: 0, y: 0 }, 18.05);
-      tl.to("#e-c-cam", { ...{"scale":1.02,"x":-315,"y":-297}, duration: 13.6, ease: "sine.inOut" }, 18.4);
+      tl.fromTo("#e-c", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.241); tl.to("#e-b", { opacity: 0, duration: 0.01 }, 19.591);
+      tl.set("#e-c-cam", { scale: 0.802, x: 0, y: 0 }, 19.241);
+      tl.to("#e-c-cam", { ...{"scale":1.02,"x":-315,"y":-297}, duration: 14.034, ease: "sine.inOut" }, 19.591);
 
-      tl.fromTo("#e-tag2", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 18.7);
-      tl.to("#e-tag2", { opacity: 0, duration: 0.25 }, 32);
+      tl.fromTo("#e-tag2", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 19.891);
+      tl.to("#e-tag2", { opacity: 0, duration: 0.25 }, 33.325);
       // C -> D wash wipe; D — herders who cannot cross the Zhaiyk (argument 2)
-      tl.fromTo("#e-wipe2", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 31.75);
-      tl.to("#e-c", { opacity: 0, duration: 0.01 }, 32.3); tl.fromTo("#e-d", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 32.3);
-      tl.fromTo("#e-d-cam", {"scale":0.9,"x":-1320,"y":-135}, { ...{"scale":0.95,"x":-1500,"y":-202.5}, duration: 11.6, ease: "sine.inOut" }, 32.3);
+      tl.fromTo("#e-wipe2", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 33.075);
+      tl.to("#e-c", { opacity: 0, duration: 0.01 }, 33.625); tl.fromTo("#e-d", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 33.625);
+      tl.fromTo("#e-d-cam", {"scale":0.9,"x":-1320,"y":-135}, { ...{"scale":0.95,"x":-1500,"y":-202.5}, duration: 11.62, ease: "sine.inOut" }, 33.625);
 
-      tl.fromTo("#e-tag3", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 32.7);
-      tl.to("#e-tag3", { opacity: 0, duration: 0.25 }, 43.4);
+      tl.fromTo("#e-tag3", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 34.025);
+      tl.to("#e-tag3", { opacity: 0, duration: 0.25 }, 44.945);
       // D -> E dip through paper; E — a poor camp (conclusion)
-      tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in" }, 43.4);
-      tl.to("#e-d", { opacity: 0, duration: 0.01 }, 43.7); tl.fromTo("#e-e", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 43.7);
-      tl.to("#e-dip", { opacity: 0, duration: 0.45, ease: "power1.out" }, 43.7);
-      tl.fromTo("#e-e-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.92,"x":-144,"y":-162}, duration: 7.2, ease: "sine.inOut" }, 43.7);
+      tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in" }, 44.945);
+      tl.to("#e-d", { opacity: 0, duration: 0.01 }, 45.245); tl.fromTo("#e-e", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 45.245);
+      tl.to("#e-dip", { opacity: 0, duration: 0.45, ease: "power1.out" }, 45.245);
+      tl.fromTo("#e-e-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.92,"x":-144,"y":-162}, duration: 5.768, ease: "sine.inOut" }, 45.245);
 
-      tl.fromTo("#e-tag4", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 44.1);
+      tl.fromTo("#e-tag4", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 45.645);
       tl.to("#e-tag4", { opacity: 0, duration: 0.25 }, 58.7);
       // E -> F soft dissolve; F — a child's palm full of steppe grass
-      tl.fromTo("#e-f", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 50.2);
-      tl.fromTo("#e-f-cam", { scale: 0.802, x: 0, y: 0 }, { scale: 0.84, x: -40, y: -20, duration: 4.6, ease: "sine.inOut" }, 50.2);
-      tl.fromTo("#e-f-pcam", { scale: 0.8, x: 0, y: 40 }, { scale: 0.86, x: -60, y: -10, duration: 4.2, ease: "sine.inOut" }, 50.2);
+      tl.fromTo("#e-f", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 50.313);
+      tl.fromTo("#e-f-cam", { scale: 0.802, x: 0, y: 0 }, { scale: 0.84, x: -40, y: -20, duration: 3.8, ease: "sine.inOut" }, 50.313);
+      tl.fromTo("#e-f-pcam", { scale: 0.8, x: 0, y: 40 }, { scale: 0.86, x: -60, y: -10, duration: 3.4, ease: "sine.inOut" }, 50.313);
       // G — out of the palm into the wide steppe
-      tl.fromTo("#e-g", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 54.4);
-      tl.to("#e-f-pcam", { scale: 1.6, x: -820, y: 520, duration: 1.1, ease: "power2.in" }, 54.4);
-      tl.fromTo("#e-g-cam", {"scale":1.25,"x":-540,"y":-585}, { scale: 0.802, x: 0, y: 0, duration: 4.4, ease: "power2.out" }, 54.4);
+      tl.fromTo("#e-g", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 53.713);
+      tl.to("#e-f-pcam", { scale: 1.6, x: -820, y: 520, duration: 1.1, ease: "power2.in" }, 53.713);
+      tl.fromTo("#e-g-cam", {"scale":1.25,"x":-540,"y":-585}, { scale: 0.802, x: 0, y: 0, duration: 4.4, ease: "power2.out" }, 53.713);
       tl.to("#e-strip", { opacity: 0, duration: 0.4 }, 58.6);
       tl.fromTo("#e-end", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 59.15);
       window.__timelines["essay"] = tl;

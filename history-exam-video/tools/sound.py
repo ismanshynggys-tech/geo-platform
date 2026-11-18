@@ -19,7 +19,7 @@ rng = np.random.default_rng(7)
 DUR = 180.0
 N = int(DUR * FS)
 
-SCENES = {"intro": (0, 1.0), "t1": (5, 0.9), "t2": (21, 1.1), "t3": (37, 2.2), "s1": (53, 1.4), "s2": (75, 1.4), "s3": (97, 2.4), "essay": (120, 1.4)}
+SCENES = {"intro": (0, 1.0), "t1": (5, 0.9), "t2": (21, 1.1), "t3": (37, 2.2), "s1": (53, 1.4), "s2": (75, 1.4), "s3": (97, 2.4), "essay": (120, 1.0)}
 T = json.load(open(os.path.join(ROOT, "assets", "voice", "timings.json")))
 
 
@@ -205,7 +205,7 @@ for _ in range(nb):
     river[add_i : add_i + len(b)] += b * 0.5
 river = norm_rms(river, -33)
 renv = np.zeros(N)
-for a, b, g in [(0.2, 3.6, 0.6), (53.0, 75.0, 0.8), (75.0, 96.0, 0.85), (96.0, 99.5, 1.25), (99.5, 120.0, 0.7), (152.3, 163.7, 0.55)]:
+for a, b, g in [(0.2, 3.6, 0.6), (53.0, 75.0, 0.8), (75.0, 96.0, 0.85), (96.0, 99.5, 1.25), (99.5, 120.0, 0.7), (gl("essay", "e3a") - 0.45, gl("essay", "e4a") - 0.35, 0.55)]:
     renv[(t >= a) & (t < b)] = g
 river *= smooth(renv, 0.6, 0.8) * db(-3 * vact)
 
@@ -247,7 +247,7 @@ write("sfx_swish_b.wav", swish(1.1))
 
 cues = {
     "ping": [gl("t1", "t1_a"), gl("t2", "t2_a1"), gl("t3", "t3_a"), gl("s1", "s1_a"), gl("s2", "s2_a"), gl("s3", "s3_a")],
-    "swish": [52.55, 74.55, 119.55, 127.9, 151.8],
+    "swish": [52.55, 74.55, 119.55, round(gl("essay", "e1a") - 0.5 - 0.5, 3), round(gl("essay", "e3a") - 0.45 - 0.5, 3)],
 }
 json.dump(cues, open(os.path.join(OUT, "cues.json"), "w"), indent=1)
 print(cues)

@@ -1,0 +1,138 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+
+  .etag { width: 300px; height: 118px; opacity: 0; }
+  .etag .in { left: 0; right: 0; top: 30px; text-align: center; font-size: 50px; }
+  #strip { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="film" data-width="1920" data-height="1080">
+
+    <div class="fill shot" id="sh0">
+      <div class="cam" id="sh0-cam"><img class="lay" id="sh0-plate" src="assets/art/e_steppe.jpg" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="sh0-fg" src="assets/art/e_steppe_fg.png" alt="" style="width:2400px; height:1350px;" /></div>
+    </div>
+    <div class="fill shot" id="sh1" style="opacity:0;">
+      <div class="cam" id="sh1-cam">
+        <img class="lay" id="sh1-plate" src="assets/art/t13_plate.jpg" alt="" style="width:2400px; height:1350px;" />
+        <svg class="lay" width="2400" height="1350" viewBox="0 0 2400 1350"><path id="sh1-line" d="M0,628 C430,628 820,650 1320,692 C1600,716 1800,746 1900,762" pathLength="1" stroke="#e3a14a" stroke-width="40" fill="none" stroke-linecap="round" stroke-dasharray="1 1.1" stroke-dashoffset="1.02" opacity="0" /></svg>
+        <img class="lay" id="sh1-tower" src="assets/art/t13_tower.png" alt="" style="width:2400px; height:1350px;" />
+      </div>
+    </div>
+    <div class="fill shot" id="sh2" style="opacity:0;">
+      <div class="cam" id="sh2-cam"><img class="lay" id="sh2-plate" src="assets/art/pano_plate.jpg" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="sh2-mid" src="assets/art/pano_mid.png" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="sh2-herd" src="assets/art/e_herders.png" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="sh2-fg" src="assets/art/pano_fg.png" alt="" style="width:3600px; height:1350px;" /></div>
+    </div>
+    <div class="fill shot" id="sh3" style="opacity:0;">
+      <div class="cam" id="sh3-cam">
+        <img class="lay" id="sh3-plate" src="assets/art/s13_plate.jpg" alt="" style="width:2400px; height:1350px;" />
+        <div class="lay" id="sh3-cw" style="width:2400px; height:1350px;"><img class="lay" id="sh3-car" src="assets/art/s13_caravan.png" alt="" style="width:2400px; height:1350px;" /></div>
+      </div>
+    </div>
+    <div class="fill shot" id="sh4" style="opacity:0;">
+      <div class="cam" id="sh4-cam"><img class="lay" id="sh4-plate" src="assets/art/s2_plate.jpg" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="sh4-herd" src="assets/art/s2_herd.png" alt="" style="width:2400px; height:1350px;" /></div>
+      <div class="cam" id="sh4-fcam"><img class="lay" id="sh4-fg" src="assets/art/s2_fg.png" alt="" style="width:2400px; height:1350px;" /></div>
+    </div>
+    <div class="fill shot" id="sh5" style="opacity:0;">
+      <div class="cam" id="sh5-cam"><img class="lay" id="sh5-plate" src="assets/art/ink_riders.jpg" alt="" style="width:2400px; height:1350px;" /></div>
+    </div>
+    <img class="lay" data-layout-allow-overflow id="wipe" src="assets/art/wash_wipe.png" alt="" style="width:3800px; height:1350px; top:-135px;" />
+    <div class="card" id="title" style="left:900px; top:210px; width:880px; height:420px;">
+      <img class="bg" src="assets/art/card_title.png" alt="" />
+      <div class="in" style="left:64px; top:60px; width:760px;">
+        <div style="font-family:'CaveatKZ'; font-weight:700; font-size:104px; line-height:1; color:#2e2a3b;"><span class="iw">Қазақстан</span> <span class="iw">тарихы</span></div>
+        <div style="font-family:'CaveatKZ'; font-weight:700; font-size:76px; line-height:1.1; color:#7a3d26; margin-top:10px;"><span class="iw">Эссе</span> <span class="iw">·</span> <span class="iw">дәлелдер</span></div>
+      </div>
+    </div>
+    <div class="card" id="strip" style="left:190px; top:100px; width:1200px; height:150px;">
+      <img class="bg" src="assets/art/card_strip.png" alt="" />
+      <div class="in" style="left:46px; top:34px; width:1100px; font-weight:700; font-size:29px; line-height:1.25;"><span style="font-family:'CaveatKZ'; font-size:38px; color:#7a3d26;">Эссе</span> · Жер мәселесі неліктен ұлт-азаттық күрестің басты себептерінің бірі болды?</div>
+    </div>
+    <div class="card etag" id="tag1" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">1-дәлел</div></div>
+    <div class="card etag" id="tag2" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">2-дәлел</div></div>
+    <div class="fill" id="endpaper" data-layout-allow-occlusion style="background:#efe4cc; opacity:0;"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set([".cam", "#sh3-cw"], { transformOrigin: "0 0" }, 0);
+      tl.set("#wipe", { x: 1920 }, 0);
+      // 0 — the steppe, the title
+      tl.fromTo("#sh0-cam", {"scale":0.82,"x":-24,"y":-23.2}, { ...{"scale":0.88,"x":-96,"y":-68.8}, duration: 3.1, ease: "sine.inOut" }, 0);
+      tl.fromTo("#title", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.25);
+      tl.fromTo("#title .iw", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.1 }, 0.4);
+      tl.to("#title", { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, 2.4);
+      // 1 — argument 1 opens on one watchtower and pulls back along the chain of forts
+
+      tl.fromTo("#sh1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.6);
+      tl.to("#sh0", { opacity: 0, duration: 0.01 }, 3.05);
+      tl.set("#sh1-cam", {"scale":2.3,"x":-3582.5,"y":-668}, 0);
+      tl.to("#sh1-cam", { scale: 0.802, x: 0, y: 0, duration: 3.8, ease: "power2.inOut" }, 2.7);
+      tl.to("#sh1-cam", { ...{"scale":0.86,"x":-53.6,"y":-42}, duration: 3.959, ease: "sine.inOut" }, 6.5);
+      tl.set("#sh1-line", { opacity: 0.6 }, 6);
+      tl.fromTo("#sh1-line", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.3, ease: "power2.inOut" }, 6);
+      tl.fromTo("#strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.75);
+
+      tl.fromTo("#tag1", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.9);
+      tl.to("#tag1", { opacity: 0, duration: 0.25 }, 16.604);
+      // 2 — "шұрайлы қоныстарды иеленді": the fort stands on the green bank of the river
+
+      tl.fromTo("#sh2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 9.959);
+      tl.to("#sh1", { opacity: 0, duration: 0.01 }, 10.409);
+      tl.fromTo("#sh2-cam", {"scale":0.9,"x":-140,"y":-135}, { ...{"scale":0.95,"x":-275,"y":-179}, duration: 3.073, ease: "sine.inOut" }, 9.959);
+      // 3 — "кедергі келтірді": the caravan and its herd are turned off the old route at the line
+
+      tl.fromTo("#sh3", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 12.532);
+      tl.to("#sh2", { opacity: 0, duration: 0.01 }, 12.932);
+      tl.fromTo("#sh3-cam", {"scale":0.86,"x":0,"y":-81}, { ...{"scale":0.9,"x":-75,"y":-135}, duration: 4.422, ease: "sine.inOut" }, 12.532);
+      tl.set("#sh3-cw", { transformOrigin: "700px 1200px" }, 0);
+      tl.fromTo("#sh3-cw", { x: 240, y: -40, scale: 0.98 }, { x: 560, y: -120, scale: 0.92, duration: 1.7, ease: "sine.out" }, 12.532);
+      tl.to("#sh3-cw", { x: 650, y: -300, scale: 0.72, duration: 2.722, ease: "sine.inOut" }, 14.232);
+      tl.fromTo("#sh3-car", { y: 0 }, { y: -6, duration: 0.3, ease: "sine.inOut", repeat: 15, yoyo: true }, 12.532);
+      // wash wipe → argument 2
+      tl.fromTo("#wipe", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 16.404);
+      tl.to("#sh3", { opacity: 0, duration: 0.01 }, 16.954);
+      tl.set("#sh4", { opacity: 1 }, 16.954);
+
+      tl.fromTo("#tag2", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 17.304);
+      tl.to("#tag2", { opacity: 0, duration: 0.25 }, 29.6);
+      // 4 — the guarded Zhaiyk crossing; the herd is crowded onto the bare bank
+      tl.fromTo("#sh4-cam", {"scale":0.9,"x":-240,"y":-135}, { ...{"scale":1,"x":-340,"y":-270}, duration: 7.236, ease: "sine.inOut" }, 16.954);
+      tl.fromTo("#sh4-fcam", { scale: 0.9, x: -60, y: -60 }, { scale: 0.98, x: -380, y: -110, duration: 7.236, ease: "sine.inOut" }, 16.954);
+      // 5 — "Сырым Датұлы бастаған көтеріліс": the riders
+
+      tl.fromTo("#sh5", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 23.69);
+      tl.to("#sh4", { opacity: 0, duration: 0.01 }, 24.19);
+      tl.fromTo("#sh5-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.93,"x":0,"y":-175.5}, duration: 7.41, ease: "sine.inOut" }, 23.69);
+      tl.to("#strip", { opacity: 0, duration: 0.4 }, 29.6);
+      tl.fromTo("#endpaper", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 30.15);
+      window.__timelines["film"] = tl;
+    })();
+  </script>
+</template>

@@ -27,6 +27,13 @@
 - Looked at: snapshots of every scene at the answer and reveal moments, the day change in test 1, the time jump in test 3 and the felt sequence.
 - **Not heard.** Nobody listened to the narration or the music; only pitch and length were measured.
 
+## Delivered file
+- `renders/Qazaqstan-tarihy-5-nuska.mp4`: 3:00, 1920×1080, 30 fps, H.264 at 3.6 Mbit/s two-pass plus AAC 160k, 85 MB.
+- The master render is not committed.
+- Mix measured −15.2 LUFS integrated, peak −1.0 dBFS.
+- Capture took 7 min 12 s with 3 workers (screenshot capture, software GL).
+- Frames pulled from the delivered MP4 at each scene's answer or reveal moment match the pre-render snapshots.
+
 ## Weakest shots / with more time
 - The figures are cut-outs. Only these things move:
   - the camera;

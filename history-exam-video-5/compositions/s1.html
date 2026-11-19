@@ -1,0 +1,98 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+.q { font-weight: 800; font-size: 41px; line-height: 1.24; margin: 14px 0 26px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.opt { position: relative; font-weight: 700; font-size: 32px; line-height: 1.2; padding: 12px 64px 12px 14px; }
+.opt .hl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14px; background: rgba(79, 143, 191, 0.24); }
+.opt .tx { position: relative; }
+.opt .L { font-weight: 800; color: #7a3d26; margin-right: 8px; }
+.opt .tick { position: absolute; right: 4px; top: 50%; width: 58px; height: 58px; margin-top: -34px; overflow: visible; }
+.sent { font-weight: 800; font-size: 40px; line-height: 1.32; margin: 10px 0 0; }
+.ans { position: relative; }
+.ans .w { opacity: 0; color: #2f6b98; }
+.ans .dl { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px dotted rgba(122, 61, 38, 0.75); }
+.dz { display: inline-block; width: 0; position: relative; }
+.dz .dots { position: absolute; left: 6px; bottom: -6px; font-weight: 800; font-size: 46px; color: #7a3d26; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+
+    <div class="cam" id="s1-cam">
+      <img class="lay" id="s1-plate" src="assets/art/s15_plate.jpg" alt="" style="width:2400px; height:2700px;" />
+      <div class="lay" id="s1-rider" style="width:400px; height:400px;"><img class="lay" id="s1-spr" src="assets/art/s15_rider.png" alt="" style="width:400px; height:400px;" /></div>
+    </div>
+    <div class="card" id="s1-card" style="left:180px; top:92px; width:1560px; height:330px;">
+      <img class="bg" src="assets/art/card_sentence.png" alt="" />
+      <div class="in" style="left:70px; top:46px; width:1420px;">
+        <div class="tag">1-сөйлем</div>
+        <p class="sent">Абылай ханның сыртқы саясаттағы басты мақсаттарының бірі — <span class="dz"><span class="dots" id="s1-dots">…</span></span><span class="ans" id="s1-ans"><span class="dl" id="s1-dl"></span><span class="w">Қазақ</span> <span class="w">хандығының</span> <span class="w">саяси</span> <span class="w">дербестігі</span> <span class="w">мен</span> <span class="w">аумақтық</span> <span class="w">тұтастығын</span> <span class="w">сақтау.</span></span></p>
+      </div>
+    </div>
+    <div class="fill" id="s1-in" data-layout-allow-occlusion style="background:#f3e9d4;"></div>
+    <div class="fill" id="s1-out" data-layout-allow-occlusion style="background:#f3e9d4; opacity:0;"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s1-cam", { transformOrigin: "0 0", ...{"scale":1.1,"x":-305,"y":0} }, 0);
+      tl.set("#s1-rider", { transformOrigin: "200px 360px", x: 950, y: 110, scaleX: -0.5, scaleY: 0.5 }, 0);
+      tl.fromTo("#s1-in", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power1.out" }, 0);
+      tl.fromTo("#s1-spr", { y: 0 }, { y: -10, duration: 0.2, ease: "sine.inOut", repeat: 103, yoyo: true }, 0.5);
+      tl.set("#s1-rider", { scaleX: -0.5 }, 0.5);
+      tl.to("#s1-rider", { x: 810, y: 340, duration: 2.226, ease: "sine.inOut" }, 0.5);
+      tl.to("#s1-cam", { ...{"scale":1.057,"x":-107.57,"y":-39.9}, duration: 2.226, ease: "sine.inOut" }, 0.5);
+      tl.set("#s1-rider", { scaleX: 0.5 }, 2.726);
+      tl.to("#s1-rider", { x: 1040, y: 640, duration: 3.125, ease: "sine.inOut" }, 2.726);
+      tl.to("#s1-cam", { ...{"scale":1.013,"x":-296.12,"y":-313}, duration: 3.125, ease: "sine.inOut" }, 2.726);
+      tl.set("#s1-rider", { scaleX: -0.5 }, 5.851);
+      tl.to("#s1-rider", { x: 720, y: 1040, duration: 4.235, ease: "sine.inOut" }, 5.851);
+      tl.to("#s1-cam", { ...{"scale":0.97,"x":0,"y":-658}, duration: 4.235, ease: "sine.inOut" }, 5.851);
+      tl.set("#s1-rider", { scaleX: 0.5 }, 10.086);
+      tl.to("#s1-rider", { x: 960, y: 1440, duration: 3.856, ease: "sine.inOut" }, 10.086);
+      tl.to("#s1-cam", { ...{"scale":0.927,"x":-115.32,"y":-968.6}, duration: 3.856, ease: "sine.inOut" }, 10.086);
+      tl.set("#s1-rider", { scaleX: -0.5 }, 13.942);
+      tl.to("#s1-rider", { x: 760, y: 1840, duration: 3.697, ease: "sine.inOut" }, 13.942);
+      tl.to("#s1-cam", { ...{"scale":0.883,"x":0,"y":-1242.6}, duration: 3.697, ease: "sine.inOut" }, 13.942);
+      tl.set("#s1-rider", { scaleX: 0.5 }, 17.639);
+      tl.to("#s1-rider", { x: 920, y: 2240, duration: 3.561, ease: "sine.inOut" }, 17.639);
+      tl.to("#s1-cam", { ...{"scale":0.84,"x":0,"y":-1188}, duration: 3.561, ease: "sine.inOut" }, 17.639);
+
+      tl.fromTo("#s1-card", { opacity: 0, y: -22, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.7);
+      tl.to("#s1-dots", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in" }, 5.374);
+      tl.to("#s1-dl", { opacity: 0, duration: 0.3 }, 5.374);
+      tl.fromTo("#s1-ans .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.07 }, 5.414);
+      tl.to("#s1-card", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 21.2);
+      tl.fromTo("#s1-out", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.in" }, 21.5);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

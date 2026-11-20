@@ -1,0 +1,135 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+.q { font-weight: 800; font-size: 41px; line-height: 1.24; margin: 14px 0 26px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.opt { position: relative; font-weight: 700; font-size: 32px; line-height: 1.2; padding: 12px 64px 12px 14px; }
+.opt .hl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14px; background: rgba(79, 143, 191, 0.24); }
+.opt .tx { position: relative; }
+.opt .L { font-weight: 800; color: #7a3d26; margin-right: 8px; }
+.opt .tick { position: absolute; right: 4px; top: 50%; width: 58px; height: 58px; margin-top: -34px; overflow: visible; }
+.sent { font-weight: 800; font-size: 40px; line-height: 1.32; margin: 10px 0 0; }
+.ans { position: relative; }
+.ans .w { opacity: 0; color: #2f6b98; }
+.ans .dl { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px dotted rgba(122, 61, 38, 0.75); }
+.dz { display: inline-block; width: 0; position: relative; }
+.dz .dots { position: absolute; left: 6px; bottom: -6px; font-weight: 800; font-size: 46px; color: #7a3d26; white-space: nowrap; }
+
+  #root { background: transparent; }
+  .cap { position: absolute; left: 160px; right: 160px; bottom: 86px; text-align: center; }
+  .ct { display: inline; font-weight: 700; font-size: 34px; line-height: 1.5; color: #2e2a3b; background: rgba(248, 242, 229, 0.88); padding: 6px 20px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap clip" id="cap-intro_1" data-start="0.95" data-duration="1.409" data-track-index="0"><span class="ct" id="ct-intro_1">Қазақстан тарихы.</span></div>
+    <div class="cap clip" id="cap-intro_2" data-start="2.459" data-duration="1.256" data-track-index="1"><span class="ct" id="ct-intro_2">4-нұсқа.</span></div>
+    <div class="cap clip" id="cap-t1_q" data-start="5.95" data-duration="7.752" data-track-index="0"><span class="ct" id="ct-t1_q">XVIII ғасырда Ресейдің Кіші жүзбен саяси және сауда байланысының орталығына айналған бекініс қала қайсы?</span></div>
+    <div class="cap clip" id="cap-t1_a" data-start="14.152" data-duration="0.939" data-track-index="1"><span class="ct" id="ct-t1_a">Орынбор.</span></div>
+    <div class="cap clip" id="cap-t2_q" data-start="22.15" data-duration="5.415" data-track-index="0"><span class="ct" id="ct-t2_q">«Ақтабан шұбырынды, Алқакөл сұлама» оқиғасы қай жылдары болды?</span></div>
+    <div class="cap clip" id="cap-t2_a" data-start="28.015" data-duration="5.874" data-track-index="1"><span class="ct" id="ct-t2_a">1723–1727 жылдар.</span></div>
+    <div class="cap clip" id="cap-t3_q" data-start="38.25" data-duration="4.884" data-track-index="0"><span class="ct" id="ct-t3_q">XVIII ғасырда Ұлы жүздің атақты биі кім болды?</span></div>
+    <div class="cap clip" id="cap-t3_a" data-start="43.584" data-duration="0.876" data-track-index="1"><span class="ct" id="ct-t3_a">Төле би.</span></div>
+    <div class="cap clip" id="cap-s1_p" data-start="54.15" data-duration="1.652" data-track-index="0"><span class="ct" id="ct-s1_p">Аңырақай шайқасында</span></div>
+    <div class="cap clip" id="cap-s1_a" data-start="55.952" data-duration="6.688" data-track-index="1"><span class="ct" id="ct-s1_a">қазақ жасақтары жоңғар әскерін талқандап, халықтың азаттыққа деген сенімін нығайтты.</span></div>
+    <div class="cap clip" id="cap-s2_p" data-start="76.15" data-duration="3.328" data-track-index="0"><span class="ct" id="ct-s2_p">Әскери бекіністер мен шептердің салынуы</span></div>
+    <div class="cap clip" id="cap-s2_a" data-start="79.628" data-duration="4.932" data-track-index="1"><span class="ct" id="ct-s2_a">қазақтардың маусымдық көші-қон жолдарын тарылтып, жайылым тапшылығын</span></div>
+    <div class="cap clip" id="cap-s2_t" data-start="84.51" data-duration="0.982" data-track-index="0"><span class="ct" id="ct-s2_t">күшейтті.</span></div>
+    <div class="cap clip" id="cap-s3_p" data-start="98.35" data-duration="2.851" data-track-index="1"><span class="ct" id="ct-s3_p">Төле, Қазыбек және Әйтеке билер</span></div>
+    <div class="cap clip" id="cap-s3_a" data-start="101.351" data-duration="5.136" data-track-index="0"><span class="ct" id="ct-s3_a">жүздер арасындағы дауларды әділ шешіп, халықтың бірлігін нығайтуға</span></div>
+    <div class="cap clip" id="cap-s3_t" data-start="106.437" data-duration="1.071" data-track-index="1"><span class="ct" id="ct-s3_t">үлес қосты.</span></div>
+    <div class="cap clip" id="cap-e0" data-start="120.75" data-duration="1.118" data-track-index="0"><span class="ct" id="ct-e0">Эссе.</span></div>
+    <div class="cap clip" id="cap-e_title" data-start="121.968" data-duration="5.854" data-track-index="1"><span class="ct" id="ct-e_title">Патша үкіметінің отарлық саясаты қазақтардың дәстүрлі шаруашылығына қалай әсер етті?</span></div>
+    <div class="cap clip" id="cap-e1a" data-start="128.172" data-duration="6.621" data-track-index="0"><span class="ct" id="ct-e1a">Патша үкіметінің отарлық саясаты қазақтардың дәстүрлі мал шаруашылығына ауыр зардабын тигізді.</span></div>
+    <div class="cap clip" id="cap-e1b" data-start="134.793" data-duration="5.411" data-track-index="1"><span class="ct" id="ct-e1b">Менің ойымша, оның басты себебі жер мен жайылымға қойылған шектеулер еді.</span></div>
+    <div class="cap clip" id="cap-e2a" data-start="140.504" data-duration="7.591" data-track-index="0"><span class="ct" id="ct-e2a">Біріншіден, Ресей империясы әскери бекіністер мен шептер салу арқылы дәстүрлі көшу жолдарын шектеп,</span></div>
+    <div class="cap clip" id="cap-e2b" data-start="147.965" data-duration="2.293" data-track-index="1"><span class="ct" id="ct-e2b">шұрайлы қоныстарды иеленді.</span></div>
+    <div class="cap clip" id="cap-e2c" data-start="150.308" data-duration="3.489" data-track-index="0"><span class="ct" id="ct-e2c">Бұл малды маусым сайын көшіруге кедергі келтірді.</span></div>
+    <div class="cap clip" id="cap-e3a" data-start="154.097" data-duration="6.49" data-track-index="1"><span class="ct" id="ct-e3a">Екіншіден, Жайықтан өтуге қойылған шектеулер Кіші жүз қазақтарының жайылым тапшылығын күшейтіп,</span></div>
+    <div class="cap clip" id="cap-e3b" data-start="160.457" data-duration="4.196" data-track-index="0"><span class="ct" id="ct-e3b">Сырым Датұлы бастаған көтерілістің туындауына әсер етті.</span></div>
+    <div class="cap clip" id="cap-e4a" data-start="164.953" data-duration="6.775" data-track-index="1"><span class="ct" id="ct-e4a">Сондықтан отарлық саясат халықтың тұрмысын нашарлатып, ұлт-азаттық күрестің өршуіне себеп болды.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-intro_1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 0.95);
+      tl.to("#ct-intro_1", { opacity: 0, duration: 0.12, ease: "power1.in" }, 2.229);
+      tl.fromTo("#ct-intro_2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 2.459);
+      tl.to("#ct-intro_2", { opacity: 0, duration: 0.12, ease: "power1.in" }, 3.585);
+      tl.fromTo("#ct-t1_q", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 5.95);
+      tl.to("#ct-t1_q", { opacity: 0, duration: 0.12, ease: "power1.in" }, 13.572);
+      tl.fromTo("#ct-t1_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 14.152);
+      tl.to("#ct-t1_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 14.961);
+      tl.fromTo("#ct-t2_q", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 22.15);
+      tl.to("#ct-t2_q", { opacity: 0, duration: 0.12, ease: "power1.in" }, 27.435);
+      tl.fromTo("#ct-t2_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 28.015);
+      tl.to("#ct-t2_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 33.759);
+      tl.fromTo("#ct-t3_q", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 38.25);
+      tl.to("#ct-t3_q", { opacity: 0, duration: 0.12, ease: "power1.in" }, 43.004);
+      tl.fromTo("#ct-t3_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 43.584);
+      tl.to("#ct-t3_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 44.33);
+      tl.fromTo("#ct-s1_p", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 54.15);
+      tl.to("#ct-s1_p", { opacity: 0, duration: 0.12, ease: "power1.in" }, 55.672);
+      tl.fromTo("#ct-s1_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 55.952);
+      tl.to("#ct-s1_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 62.51);
+      tl.fromTo("#ct-s2_p", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 76.15);
+      tl.to("#ct-s2_p", { opacity: 0, duration: 0.12, ease: "power1.in" }, 79.348);
+      tl.fromTo("#ct-s2_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 79.628);
+      tl.to("#ct-s2_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 84.43);
+      tl.fromTo("#ct-s2_t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 84.51);
+      tl.to("#ct-s2_t", { opacity: 0, duration: 0.12, ease: "power1.in" }, 85.362);
+      tl.fromTo("#ct-s3_p", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 98.35);
+      tl.to("#ct-s3_p", { opacity: 0, duration: 0.12, ease: "power1.in" }, 101.071);
+      tl.fromTo("#ct-s3_a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 101.351);
+      tl.to("#ct-s3_a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 106.357);
+      tl.fromTo("#ct-s3_t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 106.437);
+      tl.to("#ct-s3_t", { opacity: 0, duration: 0.12, ease: "power1.in" }, 107.378);
+      tl.fromTo("#ct-e0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 120.75);
+      tl.to("#ct-e0", { opacity: 0, duration: 0.12, ease: "power1.in" }, 121.738);
+      tl.fromTo("#ct-e_title", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 121.968);
+      tl.to("#ct-e_title", { opacity: 0, duration: 0.12, ease: "power1.in" }, 127.692);
+      tl.fromTo("#ct-e1a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 128.172);
+      tl.to("#ct-e1a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 134.663);
+      tl.fromTo("#ct-e1b", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 134.793);
+      tl.to("#ct-e1b", { opacity: 0, duration: 0.12, ease: "power1.in" }, 140.074);
+      tl.fromTo("#ct-e2a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 140.504);
+      tl.to("#ct-e2a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 147.965);
+      tl.fromTo("#ct-e2b", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 147.965);
+      tl.to("#ct-e2b", { opacity: 0, duration: 0.12, ease: "power1.in" }, 150.128);
+      tl.fromTo("#ct-e2c", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 150.308);
+      tl.to("#ct-e2c", { opacity: 0, duration: 0.12, ease: "power1.in" }, 153.667);
+      tl.fromTo("#ct-e3a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 154.097);
+      tl.to("#ct-e3a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 160.457);
+      tl.fromTo("#ct-e3b", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 160.457);
+      tl.to("#ct-e3b", { opacity: 0, duration: 0.12, ease: "power1.in" }, 164.523);
+      tl.fromTo("#ct-e4a", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 164.953);
+      tl.to("#ct-e4a", { opacity: 0, duration: 0.12, ease: "power1.in" }, 171.598);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

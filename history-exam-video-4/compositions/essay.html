@@ -1,0 +1,140 @@
+<template>
+  <style>
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-ext-XRXV3I6Li01BKofIOOaBXso.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-cyrillic-XRXV3I6Li01BKofIMeaBXso.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-ext-XRXV3I6Li01BKofIO-aBXso.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'NunitoKZ';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/nunito-latin-XRXV3I6Li01BKofINeaB.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-ext-Wnz6HAc5bAfYB2Q7azYYmg8.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-cyrillic-Wnz6HAc5bAfYB2Q7YjYYmg8.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-ext-Wnz6HAc5bAfYB2Q7aDYYmg8.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'CaveatKZ';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/caveat-latin-Wnz6HAc5bAfYB2Q7ZjYY.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root { position: absolute; inset: 0; overflow: hidden; background: #d8c9a8; font-family: 'NunitoKZ', sans-serif; color: #2e2a3b; }
+.cam { position: absolute; left: 0; top: 0; }
+.lay { position: absolute; left: 0; top: 0; display: block; }
+.fill { position: absolute; inset: 0; }
+.card { position: absolute; }
+.card > .bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.card > .in { position: absolute; }
+.tag { font-family: 'CaveatKZ', cursive; font-weight: 700; color: #7a3d26; font-size: 54px; line-height: 1; }
+.q { font-weight: 800; font-size: 41px; line-height: 1.24; margin: 14px 0 26px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.opt { position: relative; font-weight: 700; font-size: 32px; line-height: 1.2; padding: 12px 64px 12px 14px; }
+.opt .hl { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14px; background: rgba(79, 143, 191, 0.24); }
+.opt .tx { position: relative; }
+.opt .L { font-weight: 800; color: #7a3d26; margin-right: 8px; }
+.opt .tick { position: absolute; right: 4px; top: 50%; width: 58px; height: 58px; margin-top: -34px; overflow: visible; }
+.sent { font-weight: 800; font-size: 40px; line-height: 1.32; margin: 10px 0 0; }
+.ans { position: relative; }
+.ans .w { opacity: 0; color: #2f6b98; }
+.ans .dl { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px dotted rgba(122, 61, 38, 0.75); }
+.dz { display: inline-block; width: 0; position: relative; }
+.dz .dots { position: absolute; left: 6px; bottom: -6px; font-weight: 800; font-size: 46px; color: #7a3d26; white-space: nowrap; }
+
+  .etag { width: 300px; height: 118px; opacity: 0; }
+  .etag .in { left: 0; right: 0; top: 30px; text-align: center; font-size: 50px; }
+  #e-strip { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="essay" data-width="1920" data-height="1080">
+
+    <div class="fill shot" id="e-a"><div class="cam" id="e-a-cam"><img class="lay" id="e-a-plate" src="assets/art/pano_plate.jpg" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="e-a-mid" src="assets/art/pano_mid.png" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="e-a-herd" src="assets/art/e_herders.png" alt="" style="width:3600px; height:1350px;" /><img class="lay" id="e-a-fg" src="assets/art/pano_fg.png" alt="" style="width:3600px; height:1350px;" /></div></div>
+    <div class="fill shot" id="e-b" style="opacity:0;"><div class="cam" id="e-b-cam"><img class="lay" id="e-b-plate" src="assets/art/t13_plate.jpg" alt="" style="width:2400px; height:1350px;" /><svg class="lay" width="2400" height="1350" viewBox="0 0 2400 1350"><path id="e-b-line" d="M0,628 C430,628 820,650 1320,692 C1600,716 1800,746 1900,762" pathLength="1" stroke="#e3a14a" stroke-width="40" fill="none" stroke-linecap="round" stroke-dasharray="1 1.1" stroke-dashoffset="1.02" opacity="0" /></svg><img class="lay" id="e-b-tower" src="assets/art/t13_tower.png" alt="" style="width:2400px; height:1350px;" /></div></div>
+    <div class="fill shot" id="e-b2" style="opacity:0;"><div class="cam" id="e-b2-cam"><img class="lay" id="e-b2-plate" src="assets/art/s13_plate.jpg" alt="" style="width:2400px; height:1350px;" /><div class="lay" id="e-b2-cw" style="width:2400px; height:1350px;"><img class="lay" id="e-b2-car" src="assets/art/s13_caravan.png" alt="" style="width:2400px; height:1350px;" /></div></div></div>
+    <div class="fill shot" id="e-c" style="opacity:0;"><div class="cam" id="e-c-cam"><img class="lay" id="e-c-plate" src="assets/art/s2_plate.jpg" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="e-c-herd" src="assets/art/s2_herd.png" alt="" style="width:2400px; height:1350px;" /></div><div class="cam" id="e-c-fcam"><img class="lay" id="e-c-fg" src="assets/art/s2_fg.png" alt="" style="width:2400px; height:1350px;" /></div></div>
+    <div class="fill shot" id="e-c2" style="opacity:0;"><div class="cam" id="e-c2-cam"><img class="lay" id="e-c2-plate" src="assets/art/ink_riders.jpg" alt="" style="width:2400px; height:1350px;" /></div></div>
+    <div class="fill shot" id="e-d" style="opacity:0;"><div class="cam" id="e-d-cam"><img class="lay" id="e-d-plate" src="assets/art/e_hard_plate.jpg" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="e-d-mid" src="assets/art/e_hard_mid.png" alt="" style="width:2400px; height:1350px;" /></div></div>
+    <div class="fill shot" id="e-d2" style="opacity:0;"><div class="cam" id="e-d2-cam"><img class="lay" id="e-d2-plate" src="assets/art/in4_plate.jpg" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="e-d2-rider" src="assets/art/in4_rider.png" alt="" style="width:2400px; height:1350px;" /><img class="lay" id="e-d2-fg" src="assets/art/in4_fg.png" alt="" style="width:2400px; height:1350px;" /></div></div>
+    <img class="lay" data-layout-allow-overflow id="e-wipe1" src="assets/art/wash_wipe.png" alt="" style="width:3800px; height:1350px; top:-135px;" />
+    <img class="lay" data-layout-allow-overflow id="e-wipe2" src="assets/art/wash_wipe.png" alt="" style="width:3800px; height:1350px; top:-135px;" />
+    <div class="card" id="e-title" style="left:220px; top:250px; width:1480px; height:330px;">
+      <img class="bg" src="assets/art/card_title.png" alt="" />
+      <div class="in" style="left:80px; top:56px; width:1320px;">
+        <div class="tag">Эссе</div>
+        <p style="font-weight:800; font-size:52px; line-height:1.22; margin:14px 0 0;">«Патша үкіметінің отарлық саясаты қазақтардың дәстүрлі шаруашылығына қалай әсер етті?»</p>
+      </div>
+    </div>
+    <div class="card" id="e-strip" style="left:190px; top:100px; width:1200px; height:150px;">
+      <img class="bg" src="assets/art/card_strip.png" alt="" />
+      <div class="in" style="left:46px; top:34px; width:1100px; font-weight:700; font-size:29px; line-height:1.25;"><span style="font-family:'CaveatKZ'; font-size:38px; color:#7a3d26;">Эссе</span> · Патша үкіметінің отарлық саясаты қазақтардың дәстүрлі шаруашылығына қалай әсер етті?</div>
+    </div>
+    <div class="card etag" id="e-tag1" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">Тезис</div></div>
+    <div class="card etag" id="e-tag2" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">1-дәлел</div></div>
+    <div class="card etag" id="e-tag3" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">2-дәлел</div></div>
+    <div class="card etag" id="e-tag4" style="left:1410px; top:102px;"><img class="bg" src="assets/art/card_tag.png" alt="" /><div class="in tag">Қорытынды</div></div>
+    <div class="fill" id="e-end" data-layout-allow-occlusion style="background:#efe4cc; opacity:0;"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set([".cam", "#e-b2-cw"], { transformOrigin: "0 0" }, 0);
+      tl.set(["#e-wipe1", "#e-wipe2"], { x: 1920 }, 0);
+      // A — herders and their flocks on the Zhaiyk: title, then the thesis
+      tl.fromTo("#e-a-cam", {"scale":0.86,"x":-1176,"y":-81}, { ...{"scale":0.95,"x":-1500,"y":-202.5}, duration: 20.404, ease: "sine.inOut" }, 0);
+      tl.fromTo("#e-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.6);
+      tl.to("#e-title", { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 7.872);
+      tl.fromTo("#e-strip", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 8.172);
+
+      tl.fromTo("#e-tag1", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.022);
+      tl.to("#e-tag1", { opacity: 0, duration: 0.25 }, 19.904);
+      // B — 1-дәлел: from one watchtower out along the chain of forts; the line is traced
+      tl.fromTo("#e-wipe1", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 19.654);
+      tl.to("#e-a", { opacity: 0, duration: 0.01 }, 20.204); tl.set("#e-b", { opacity: 1 }, 20.204);
+      tl.set("#e-b-cam", {"scale":2.3,"x":-3582.5,"y":-668}, 0);
+      tl.to("#e-b-cam", { scale: 0.802, x: 0, y: 0, duration: 3.8, ease: "power2.inOut" }, 20.304);
+      tl.to("#e-b-cam", { ...{"scale":0.86,"x":-53.6,"y":-42}, duration: 4.111, ease: "sine.inOut" }, 24.104);
+      tl.set("#e-b-line", { opacity: 0.6 }, 23.654);
+      tl.fromTo("#e-b-line", { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.3, ease: "power2.inOut" }, 23.654);
+
+      tl.fromTo("#e-tag2", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 20.504);
+      tl.to("#e-tag2", { opacity: 0, duration: 0.25 }, 33.497);
+      // "кедергі келтірді": the caravan is turned off its old route at the line
+
+      tl.fromTo("#e-b2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 27.715);
+      tl.to("#e-b", { opacity: 0, duration: 0.01 }, 28.165);
+      tl.fromTo("#e-b2-cam", {"scale":0.86,"x":0,"y":-81}, { ...{"scale":0.9,"x":-75,"y":-135}, duration: 6.082, ease: "sine.inOut" }, 27.715);
+      tl.set("#e-b2-cw", { transformOrigin: "700px 1200px" }, 0);
+      tl.fromTo("#e-b2-cw", { x: 100, y: -20, scale: 1 }, { x: 560, y: -120, scale: 0.92, duration: 2.6, ease: "sine.out" }, 27.715);
+      tl.to("#e-b2-cw", { x: 660, y: -320, scale: 0.7, duration: 3.482, ease: "sine.inOut" }, 30.315);
+      tl.fromTo("#e-b2-car", { y: 0 }, { y: -6, duration: 0.3, ease: "sine.inOut", repeat: 20, yoyo: true }, 27.715);
+      // C — 2-дәлел: the guarded Zhaiyk crossing, then the riders of Syrym's revolt
+      tl.fromTo("#e-wipe2", { x: 1920 }, { x: -3800, duration: 1.1, ease: "power1.inOut" }, 33.247);
+      tl.to("#e-b2", { opacity: 0, duration: 0.01 }, 33.797); tl.set("#e-c", { opacity: 1 }, 33.797);
+      tl.fromTo("#e-c-cam", {"scale":0.9,"x":-240,"y":-135}, { ...{"scale":1,"x":-340,"y":-270}, duration: 6.86, ease: "sine.inOut" }, 33.797);
+      tl.fromTo("#e-c-fcam", { scale: 0.9, x: -60, y: -60 }, { scale: 0.98, x: -380, y: -110, duration: 6.86, ease: "sine.inOut" }, 33.797);
+
+      tl.fromTo("#e-tag3", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 34.097);
+      tl.to("#e-tag3", { opacity: 0, duration: 0.25 }, 44.353);
+
+      tl.fromTo("#e-c2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 40.157);
+      tl.to("#e-c", { opacity: 0, duration: 0.01 }, 40.657);
+      tl.fromTo("#e-c2-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.93,"x":0,"y":-175.5}, duration: 5.096, ease: "sine.inOut" }, 40.157);
+      // D — conclusion: the aul grown poor; then the lone rider at dawn again
+
+      tl.fromTo("#e-d", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 44.653);
+      tl.to("#e-c2", { opacity: 0, duration: 0.01 }, 45.253);
+      tl.fromTo("#e-d-cam", { scale: 0.802, x: 0, y: 0 }, { ...{"scale":0.9,"x":-120,"y":-118}, duration: 7.3, ease: "sine.inOut" }, 44.653);
+
+      tl.fromTo("#e-d2", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 51.153);
+      tl.to("#e-d", { opacity: 0, duration: 0.01 }, 51.953);
+      tl.fromTo("#e-d2-cam", {"scale":0.86,"x":-74,"y":-81}, { ...{"scale":0.95,"x":-177,"y":-160}, duration: 8.847, ease: "sine.inOut" }, 51.153);
+
+      tl.fromTo("#e-tag4", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 44.953);
+      tl.to("#e-tag4", { opacity: 0, duration: 0.25 }, 58.7);
+      tl.to("#e-strip", { opacity: 0, duration: 0.4 }, 58.6);
+      tl.fromTo("#e-end", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 59.15);
+      window.__timelines["essay"] = tl;
+    })();
+  </script>
+</template>

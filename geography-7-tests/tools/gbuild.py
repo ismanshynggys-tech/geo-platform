@@ -16,6 +16,7 @@
 import glob, json, os, random, re, sys
 
 FORBIDDEN = re.compile(r'^\s*(оқулық|кітап|құжат|мәтін|параграф|оқулықта|кітапта|мәтінде)(тағы|та|те|да|де)?\s*(бойынша|сәйкес)?', re.I)
+ANYWHERE = re.compile(r'оқулық|(кітап|құжат|мәтін|параграф)\s*(бойынша|сәйкес)', re.I)
 SEED = 11
 
 
@@ -80,8 +81,8 @@ def validate(secs, figs):
                     probs.append(f'{where}: контекст 25-сұрақтан кейін тұруы керек')
                 for i in v['items']:
                     q = i.get('q', '')
-                    if FORBIDDEN.match(q):
-                        probs.append(f'{where} жол {i["line"]}: тыйым салынған бастама: {q[:40]}')
+                    if FORBIDDEN.match(q) or ANYWHERE.search(q):
+                        probs.append(f'{where} жол {i["line"]}: дереккөзге сілтеме (оқулық/кітап/құжат бойынша): {q[:40]}')
                     if i.get('img') and not os.path.exists(os.path.join(figs, i['img'] + '.png')):
                         probs.append(f'{where} жол {i["line"]}: сурет жоқ {i["img"]}')
                     if i['type'] == 'single' and (len(i['correct']) != 1 or len(i['wrong']) != 3):

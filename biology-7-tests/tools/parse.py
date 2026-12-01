@@ -36,7 +36,12 @@ def parse(path):
 def load_all(data_dir):
     out = []
     for p in sorted(glob.glob(os.path.join(data_dir, 's*.txt'))):
-        out.extend(parse(p))
+        for sec in parse(p):
+            # Бір бөлім бірнеше файлға бөлінсе, біріктіреміз
+            if out and out[-1]['title'] == sec['title']:
+                out[-1]['topics'].extend(sec['topics'])
+            else:
+                out.append(sec)
     return out
 
 def validate(sections):

@@ -129,7 +129,8 @@ const safe = (s) => s.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
     for (const t of s.topics) {
       const num = Number((t.title.match(/§\s*(\d+)/) || [])[1]);
       if (onlySet && !onlySet.has(num)) continue;
-      const name = safe(`${String(num).padStart(2, '0')} ${t.title.replace(/^§\s*[\d–-]+\.\s*/, '')}`).slice(0, 90);
+      const full = safe(`${String(num).padStart(2, '0')} ${t.title.replace(/^§\s*[\d–-]+\.\s*/, '')}`);
+      const name = full.length <= 90 ? full : full.slice(0, 90).replace(/\s+\S*$/, '');
       for (const [sub, teacher] of [['Мұғалім нұсқасы', true], ['Оқушы нұсқасы', false]]) {
         const buf = await Packer.toBuffer(buildDoc(t, teacher));
         fs.writeFileSync(path.join(outDir, sub, `${name}.docx`), buf);

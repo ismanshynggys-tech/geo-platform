@@ -1,4 +1,5 @@
-<title>География 7 QUIZ</title>
+<title>География 8 QUIZ</title>
+<meta name="claude:search" content="8-сыныпқа арналған интерактивті география тесті: 51 тақырып, әрқайсысында 3 нұсқа, 40 сұрақтан. Оқушы тақырып пен нұсқаны таңдап, 25 минут ішінде тапсырады, соңында қателерін көріп, тек қате сұрақтармен қайта жұмыс жасайды. Атлас парағы тәрізді тұнық беттер, карталар мен кестелер сұрақ ішінде.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,8 +213,9 @@ figure { margin: 0; }
 (function () {
   'use strict';
   var INDEX = /*__INDEX__*/[];
-  var EMBED = window.GEO7_DATA || null;
+  var EMBED = window.GEO8_DATA || null;
   var DURATION = 25 * 60 * 1000;
+  var NT = INDEX.reduce(function (n, s) { return n + s.topics.length; }, 0);
   var LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
   var TYPE = { s: 'Бір дұрыс жауап', c: 'Мәтінмен жұмыс', p: 'Сәйкестендіру', m: 'Бірнеше дұрыс жауап' };
   var app = document.getElementById('app');
@@ -224,7 +226,7 @@ figure { margin: 0; }
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var K_ATTEMPT = 'geo7:attempt', K_STATS = 'geo7:stats';
+  var K_ATTEMPT = 'geo8:attempt', K_STATS = 'geo8:stats';
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(ms) { ms = Math.max(0, ms); var s = Math.ceil(ms / 1000); var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
@@ -323,9 +325,9 @@ figure { margin: 0; }
     var st = stats();
     var att = store.get(K_ATTEMPT, null);
     var q = S.filter.trim().toLowerCase();
-    var h = '<div class="wrap"><section class="hero"><div class="eyebrow">7-сынып · «География 7» (Атамұра, 2017)</div>' +
-      '<h1>География 7 QUIZ</h1><p>Тақырыпты және нұсқаны таңдаңыз. Нұсқаны аяқтаған соң қателеріңіз көрсетіледі, содан кейін тек қате сұрақтармен қайта жұмыс жасайсыз.</p>' +
-      '<ul class="rules"><li>Әр нұсқа – 40 сұрақ</li><li>Уақыт – 25 минут</li><li>Әр дұрыс жауап – 1 ұпай</li><li>53 тақырып · 159 нұсқа</li></ul></section>';
+    var h = '<div class="wrap"><section class="hero"><div class="eyebrow">8-сынып · «География 8» (Мектеп, 2018)</div>' +
+      '<h1>География 8 QUIZ</h1><p>Тақырыпты және нұсқаны таңдаңыз. Нұсқаны аяқтаған соң қателеріңіз көрсетіледі, содан кейін тек қате сұрақтармен қайта жұмыс жасайсыз.</p>' +
+      '<ul class="rules"><li>Әр нұсқа – 40 сұрақ</li><li>Уақыт – 25 минут</li><li>Әр дұрыс жауап – 1 ұпай</li><li>' + NT + ' тақырып · ' + (NT * 3) + ' нұсқа</li></ul></section>';
     if (att && findTopic(att.id)) {
       var tl = INDEX[findTopic(att.id).si].topics[findTopic(att.id).ti].title;
       var left = att.deadline - Date.now();
@@ -333,7 +335,7 @@ figure { margin: 0; }
         (left > 0 ? 'қалған уақыт ' + fmt(left) : 'уақыт бітті') + '</div><div class="row"><button class="btn btn-primary" data-act="resume">' +
         (left > 0 ? 'Жалғастыру' : 'Нәтижені көру') + '</button><button class="btn btn-ghost" data-act="drop">Тастау</button></div></div>';
     }
-    h += '<label class="eyebrow" for="search">Тақырыпты іздеу</label><input id="search" class="search" type="search" placeholder="Мысалы: 35 немесе климат" value="' + esc(S.filter) + '" autocomplete="off">';
+    h += '<label class="eyebrow" for="search">Тақырыпты іздеу</label><input id="search" class="search" type="search" placeholder="Мысалы: 53 немесе интеграция" value="' + esc(S.filter) + '" autocomplete="off">';
     var any = false;
     INDEX.forEach(function (sec) {
       var list = sec.topics.filter(function (t) { return !q || t.title.toLowerCase().indexOf(q) >= 0 || t.id === q; });

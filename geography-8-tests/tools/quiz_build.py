@@ -94,7 +94,7 @@ def build(out):
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
             'body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n'
-            f'<script>window.GEO7_DATA={data_js};</script>\n</head>\n<body>\n')
+            f'<script>window.GEO8_DATA={data_js};</script>\n</head>\n<body>\n')
     with open(os.path.join(offline, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(head + page + '\n</body>\n</html>\n')
     img_off = os.path.join(offline, 'img')

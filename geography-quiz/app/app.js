@@ -76,8 +76,10 @@ const isDirty = () => JSON.stringify(ST) !== savedJSON;
 const studentById = id => ST.students.find(s => s.id === id);
 const teacherById = id => ST.teachers.find(t => t.id === id);
 const testById = id => ST.tests.find(t => t.id === id);
-const studsOf = t => (t.studs || []).map(studentById).filter(Boolean);
-const teachersOf = sid => ST.teachers.filter(t => (t.studs || []).includes(sid));
+// мұғалімге сынып толығымен (t.classes) не жеке оқушы (t.studs) бекітіледі; сыныпқа кейін қосылған оқушы да кіреді
+const linked = (t, s) => !!s && ((t.classes || []).includes(s.cls || '—') || (t.studs || []).includes(s.id));
+const studsOf = t => ST.students.filter(s => linked(t, s));
+const teachersOf = sid => { const s = studentById(sid); return ST.teachers.filter(t => linked(t, s)); };
 const allLogins = () => new Set([...ST.students, ...ST.teachers, ...(ST.admin ? [ST.admin] : [])].map(a => a.login));
 const LOGIN_OK = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 function checkLogin(l, self) {
@@ -89,7 +91,8 @@ function checkLogin(l, self) {
 const checkPass = p => p.length < 6 ? 'Құпия сөз кемінде 6 таңба болсын.' : /\s/.test(p) ? 'Құпия сөзде бос орын болмасын.' : p.length > 40 ? 'Құпия сөз 40 таңбадан аспасын.' : '';
 const classes = list => [...new Set(list.map(s => s.cls || '—'))].sort(kk);
 const byClsName = (a, b) => kk(a.cls || '', b.cls || '') || kk(a.name, b.name);
-const firstName = s => (s.name.split(/\s+/)[1] || s.name.split(/\s+/)[0] || '');
+// тізімде үш сөзді аттар «Тегі Аты Әкесінің аты», екі сөзділер «Аты Тегі» түрінде
+const firstName = s => { const p = s.name.split(/\s+/).filter(Boolean); return (p.length > 2 ? p[1] : p[0]) || ''; };
 
 // ------------------------------------------------------------ тақырыптар
 const TOPICS = [];
@@ -360,8 +363,8 @@ layer.addEventListener('click', e => {
 });
 
 // ------------------------------------------------------------ күй, маршрут
-const S = { view: 'login', A: null, W: null, tab: 'bad', filter: '', grade: LS.get('gq:grade', null) || (GRADES[0] || {}).g, admTab: 'students', admCls: '', sel: new Set(), pickG: (GRADES[0] || {}).g, bmode: null, loginRole: /^#(mugalim|teacher)/.test(location.hash) ? 't' : /^#(akimshi|admin)/.test(location.hash) ? 'a' : 's' };
-const viewMemo = () => ({ view: ['admin', 'teacher', 'home', 'bank', 'builder'].includes(S.view) ? S.view : null, admTab: S.admTab, admCls: S.admCls, sel: [...S.sel], pickG: S.pickG, bmode: S.bmode });
+const S = { view: 'login', A: null, W: null, tab: 'bad', filter: '', grade: LS.get('gq:grade', null) || (GRADES[0] || {}).g, admTab: 'students', bf: { cls: '', tid: '', per: 'all' }, admCls: '', sel: new Set(), pickG: (GRADES[0] || {}).g, bmode: null, loginRole: /^#(mugalim|teacher)/.test(location.hash) ? 't' : /^#(akimshi|admin)/.test(location.hash) ? 'a' : 's' };
+const viewMemo = () => ({ view: ['admin', 'teacher', 'home', 'bank', 'builder', 'board'].includes(S.view) ? S.view : null, bf: S.bf, admTab: S.admTab, admCls: S.admCls, sel: [...S.sel], pickG: S.pickG, bmode: S.bmode });
 function homeView() { return !ME ? 'login' : ME.k === 'a' ? 'admin' : ME.k === 't' ? 'teacher' : 'home'; }
 function route() {
   renderTop(); renderSaveBar();
@@ -370,6 +373,7 @@ function route() {
     case 'admin': return ME.k === 'a' ? renderAdmin() : go(homeView());
     case 'teacher': return ME.k === 't' ? renderTeacher() : go(homeView());
     case 'builder': return renderBuilder();
+    case 'board': return ME.k === 's' ? go(homeView()) : renderBoard();
     case 'bank': return renderBank();
     case 'home': return ME.k === 's' ? renderStudent() : go(homeView());
     default: return go(homeView());
@@ -707,6 +711,7 @@ function renderStudent() {
     </article>`).join('')}</div>` : '<p class="sub">Әзірге тапсырма жоқ. Мұғалім тест бергенде осында шығады.</p>'}
     <details class="more"><summary>Мұғалім тест кодын берді ме?</summary><div style="display:grid;gap:8px;margin-top:8px"><label class="field">Тест коды<input id="tq-in" autocapitalize="none" spellcheck="false" placeholder="TQ-…"></label><div class="err" id="tq-err"></div><button class="btn" type="button" data-act="tq">Тестті ашу</button></div></details>
     </div>
+    ${studentBoardHTML()}
     <div class="box"><h2>Аралас жаттығу</h2><p class="sub">Бірнеше тақырыпты белгілеп, өзіңе 40 сұрақтық аралас тест жаса: 25 бір жауапты, 5 мәтінмен жұмыс, 5 сәйкестендіру, 5 көп жауапты.</p>
       <div class="row"><button class="btn btn-primary" type="button" data-act="builder-practice">Тақырыптарды таңдау</button></div></div>
     <h2 style="font-size:17px;margin:22px 0 10px">Тақырыптар бойынша жаттығу</h2></div>`.replace('<div class="wrap">', '<div class="wrap" style="padding-bottom:0">');
@@ -781,12 +786,20 @@ function selSummaryHTML() {
     <p class="dist">${k} тақырып таңдалды. ${per}</p><div class="row"><button class="linkbtn danger" type="button" data-clearsel="1">Таңдауды тазалау</button></div>`;
 }
 const COMPO_HTML = `<div class="compo">${COMPO.map(([k, n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div><p class="fine">Бір жауаптылардың ішінде кітаптағыдай суретті (карта, сызба) сұрақтар бар.</p>`;
-function studentPickHTML(pool, cur) {
-  const sel = new Set(cur || []);
+function studentPickHTML(pool, cur, curCls) {
+  const cc = new Set(curCls || []), sel = new Set([...(cur || []), ...pool.filter(s => cc.has(s.cls || '—')).map(s => s.id)]);
   if (!pool.length) return '<p class="sub">Сізге әлі оқушы бекітілмеген. Әкімшіге хабарласыңыз.</p>';
   return `<div class="pick" id="sp-list">${classes(pool).map(c => { const list = pool.filter(s => (s.cls || '—') === c).sort(byClsName), n = list.filter(s => sel.has(s.id)).length;
     return `<details${n ? ' open' : ''}><summary><input type="checkbox" data-allcls="${esc(c)}" aria-label="${esc(c)} сыныбының бәрі"${n === list.length ? ' checked' : ''}><span class="sn">${esc(c)}</span><span class="cnt${n ? ' on' : ''}" data-cc="${esc(c)}">${n}/${list.length}</span></summary><div class="checks">
       ${list.map(s => `<label class="check"><input type="checkbox" name="sp" value="${s.id}" data-c="${esc(c)}"${sel.has(s.id) ? ' checked' : ''}><span>${esc(s.name)}</span></label>`).join('')}</div></details>`; }).join('')}</div>`;
+}
+function readStudentPick(root) {
+  const classes = [], studs = [];
+  root.querySelectorAll('[data-allcls]').forEach(a => {
+    const boxes = [...root.querySelectorAll(`input[name=sp][data-c="${CSS.escape(a.dataset.allcls)}"]`)];
+    if (boxes.length && boxes.every(b => b.checked)) classes.push(a.dataset.allcls); else boxes.forEach(b => { if (b.checked) studs.push(b.value); });
+  });
+  return { classes, studs };
 }
 function bindStudentPick(root) {
   const upd = c => {
@@ -894,7 +907,7 @@ async function parseResult(k, seen) {
   const st = studentById(f[0]); if (!st) return { k, err: 'Оқушы табылмады' };
   if ((await sha256hex(m[1] + '|' + st.salt)).slice(0, 6) !== m[2]) return { k, err: 'Код өзгертілген' };
   if (seen.has(k)) return { k, err: 'Бұрын енгізілген' };
-  if (ME.k === 't' && !(ME.t.studs || []).includes(st.id)) return { k, err: 'Сізге бекітілмеген оқушы' };
+  if (ME.k === 't' && !linked(ME.t, st)) return { k, err: 'Сізге бекітілмеген оқушы' };
   const n = x => parseInt(x, 36) || 0;
   const row = { k, sid: st.id, tid: f[1], sc: n(f[2]), d: n(f[3]), ts: n(f[4]) * 1000, m: f[5] };
   if (row.sc > NQ || unmask(row.m).filter(Boolean).length !== row.sc) return { k, err: 'Сандары сәйкес емес' };
@@ -910,7 +923,7 @@ async function parseCodes(text) {
     if (!t) { out.push({ k, err: 'Мұғалім табылмады' }); continue; }
     if ((await sha256hex(m[1] + '|' + t.salt)).slice(0, 6) !== m[2]) { out.push({ k, err: 'Код өзгертілген' }); continue; }
     const ops = Array.isArray(pkg.ops) ? pkg.ops : [], res = [], tests = [], dels = [];
-    const mine = new Set(t.studs || []);
+    const mine = new Set(studsOf(t).map(s => s.id));
     for (const o of ops) {
       if (o.op === 'test+' && o.test && /^[a-z0-9]{6}$/.test(o.test.id) && !testById(o.test.id)) {
         const x = o.test, topics = (x.topics || []).filter(id => TMAP.has(id)), sids = (x.sids || []).filter(id => mine.has(id));
@@ -1016,16 +1029,175 @@ function studentsTableHTML(list) {
   return h + '</tbody></table></div>';
 }
 
+// ------------------------------------------------------------ көшбасшылар тақтасы және статистикалық талдау
+// Барлық есеп осы бетте, тіркелген нәтижелерден автоматты жасалады (сыртқы қызметсіз).
+const KINDS = [['Бір жауапты', 0, 25], ['Мәтінмен жұмыс', 25, 30], ['Сәйкестендіру', 30, 35], ['Көп жауапты', 35, 40]];
+const grade5 = sc => sc >= 34 ? 5 : sc >= 26 ? 4 : sc >= 16 ? 3 : 2;            // 85% · 65% · 40%
+const GRADE_TXT = { 5: '85–100%', 4: '65–84%', 3: '40–64%', 2: '0–39%' };
+const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+const fx = x => (Math.round(x * 10) / 10).toFixed(1);
+const meanOf = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const medianOf = a => { if (!a.length) return 0; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const sdOf = a => { if (a.length < 2) return 0; const m = meanOf(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
+// «Тегі Аты Әкесінің аты» → «Аты Т.»; екі сөзді аттар тізімде «Аты Тегі» түрінде жазылған → «Аты Т.»
+const shortName = s => { const p = s.name.split(/\s+/).filter(Boolean); return p.length > 2 ? `${p[1]} ${p[0][0]}.` : p.length === 2 ? `${p[0]} ${p[1][0]}.` : s.name; };
+const boardForStudents = () => !(ST.opts && ST.opts.board === 'off');
+const TOPIC_CACHE = new Map();
+let boardToken = 0;
+
+function boardScope() {
+  if (ME.k === 'a') return { studs: ST.students, tests: ST.tests };
+  if (ME.k === 't') { const studs = studsOf(ME.t), ids = new Set(studs.map(s => s.id)); return { studs, tests: ST.tests.filter(x => x.by === ME.t.id || (x.sids || []).some(id => ids.has(id))) }; }
+  const studs = ST.students.filter(s => (s.cls || '—') === (ME.st.cls || '—')), ids = new Set(studs.map(s => s.id));
+  return { studs, tests: ST.tests.filter(x => (x.sids || []).some(id => ids.has(id))) };
+}
+function boardData(F) {
+  const sc = boardScope(), studs = sc.studs.filter(s => !F.cls || (s.cls || '—') === F.cls), ids = new Set(studs.map(s => s.id));
+  const tests = sc.tests.filter(t => !F.tid || t.id === F.tid), from = F.per === 'all' ? 0 : now() - (+F.per) * 864e5;
+  const best = new Map();   // бір оқушы, бір тест: ең жақсы нәтиже
+  for (const r of ST.results) {
+    if (!ids.has(r.sid) || (F.tid && r.tid !== F.tid) || r.ts < from) continue;
+    const k = r.sid + '|' + r.tid, o = best.get(k); if (!o || r.sc > o.sc) best.set(k, r);
+  }
+  const res = [...best.values()], per = new Map(studs.map(s => [s.id, { s, rs: [] }]));
+  res.forEach(r => per.get(r.sid).rs.push(r));
+  const rows = [...per.values()].map(x => {
+    x.rs.sort((a, b) => a.ts - b.ts); x.n = x.rs.length;
+    x.avg = x.n ? meanOf(x.rs.map(r => r.sc)) : null; x.best = x.n ? Math.max(...x.rs.map(r => r.sc)) : null;
+    x.dur = x.rs.reduce((a, r) => a + (r.d || 0), 0); x.delta = x.n > 1 ? x.rs[x.n - 1].sc - x.rs[0].sc : null;
+    x.assigned = tests.filter(t => (t.sids || []).includes(x.s.id)).length; return x;
+  });
+  const ranked = rows.filter(x => x.n).sort((a, b) => b.avg - a.avg || b.n - a.n || a.dur - b.dur || kk(a.s.name, b.s.name));
+  ranked.forEach((x, i) => { const p = ranked[i - 1]; x.rank = p && fx(p.avg) === fx(x.avg) && p.n === x.n ? p.rank : i + 1; });
+  return { studs, tests, res, rows, ranked, missing: rows.filter(x => !x.n && x.assigned) };
+}
+function filtersHTML(F, D0) {
+  const cls = classes(boardScope().studs), tests = boardScope().tests.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+  return `<div class="filters" role="group" aria-label="Сүзгілер">
+    ${ME.k !== 's' && cls.length > 1 ? `<label class="field">Сынып<select data-bf="cls"><option value="">Барлық сынып</option>${cls.map(c => `<option value="${esc(c)}"${c === F.cls ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}
+    <label class="field">Тест<select data-bf="tid"><option value="">Барлық тест</option>${tests.map(t => `<option value="${esc(t.id)}"${t.id === F.tid ? ' selected' : ''}>${esc(t.title)}</option>`).join('')}</select></label>
+    <label class="field">Кезең<select data-bf="per">${[['all', 'Барлық уақыт'], ['30', 'Соңғы 30 күн'], ['7', 'Соңғы 7 күн']].map(([v, l]) => `<option value="${v}"${v === F.per ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>`;
+}
+function lbRowHTML(x, opt) {
+  const me = ME.k === 's' && x.s.id === ME.st.id, name = opt.short && !me ? shortName(x.s) : x.s.name;
+  const tr = x.delta === null ? '' : x.delta > 0 ? ` · <span class="up">▲ +${x.delta}</span>` : x.delta < 0 ? ` · <span class="down">▼ ${x.delta}</span>` : ' · <span class="muted">= 0</span>';
+  return `<li class="lb-row${x.rank <= 3 ? ' top' : ''}${me ? ' me' : ''}"><span class="rk" aria-label="${x.rank}-орын">${x.rank}</span>
+    <div class="lb-n"><b>${esc(name)}${me ? ' (сен)' : ''}</b><small>${opt.cls ? esc(x.s.cls || '') + ' · ' : ''}${x.n}${x.assigned ? '/' + x.assigned : ''} тест${tr}</small></div>
+    <div class="lb-s"><b>${fx(x.avg)}</b><small>${pc(x.avg, NQ)}% · «${grade5(x.avg)}»</small></div></li>`;
+}
+function leaderboardHTML(D, opt) {
+  if (!D.ranked.length) return '<p class="sub">Әзірге тіркелген нәтиже жоқ. Мұғалім нәтиже кодтарын енгізгенде тақта толады.</p>';
+  let list = D.ranked;
+  if (opt.limit && list.length > opt.limit) { const mine = ME.k === 's' ? list.find(x => x.s.id === ME.st.id) : null; list = list.slice(0, opt.limit); if (mine && !list.includes(mine)) list = list.concat([null, mine]); }
+  const row = x => x ? lbRowHTML(x, opt) : '<li class="lb-gap" aria-hidden="true">⋯</li>';
+  if (opt.fold && list.length > opt.fold + 3) return `<ol class="lb">${list.slice(0, opt.fold).map(row).join('')}</ol><details class="more"><summary>Толық тізім · тағы ${list.length - opt.fold} оқушы</summary><ol class="lb" start="${opt.fold + 1}">${list.slice(opt.fold).map(row).join('')}</ol></details>`;
+  return `<ol class="lb">${list.map(row).join('')}</ol>`;
+}
+const meterRow = (label, p, fig, sub) => `<div class="mt-row"><div class="mt-l">${label}${sub ? `<small>${sub}</small>` : ''}</div><div class="mt-b" role="img" aria-label="${p}%"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div><div class="mt-f">${fig}</div></div>`;
+function histHTML(scores) {
+  const bins = Array.from({ length: 8 }, (_, i) => ({ a: i * 5, b: i === 7 ? 40 : i * 5 + 4, n: 0 }));
+  scores.forEach(s => { bins[Math.min(7, Math.floor(s / 5))].n++; });
+  const max = Math.max(1, ...bins.map(b => b.n)), m = meanOf(scores);
+  return `<div class="hist" role="img" aria-label="Ұпайлардың таралуы: ${bins.map(b => `${b.a}–${b.b} балл: ${b.n}`).join('; ')}">
+    <div class="hist-plot"><div class="hist-ref" style="left:${(m / NQ * 100).toFixed(1)}%"><span${m / NQ > 0.6 ? ' style="left:auto;right:4px"' : ''}>орташа ${fx(m)}</span></div>
+    ${bins.map(b => `<div class="hcol" tabindex="0" data-tip="${b.a}–${b.b} балл: ${b.n} жұмыс"><span class="hv">${b.n || ''}</span><i style="height:${(b.n / max * 100).toFixed(1)}%"></i></div>`).join('')}</div>
+    <div class="hist-x">${bins.map(b => `<span>${b.a}–${b.b}</span>`).join('')}</div></div>`;
+}
+function conclusionsHTML(D, st) {
+  const out = [], n = st.scores.length; if (!n) return '';
+  const m = meanOf(st.scores), g = grade5(m);
+  out.push(`Орташа нәтиже <b>${fx(m)}/${NQ}</b> (${pc(m, NQ)}%) — «${g}» деңгейі. Үлгерім <b>${st.usp}%</b>, сапа <b>${st.qual}%</b>.`);
+  if (n >= 5) { const s = sdOf(st.scores); out.push(s >= 8 ? `Нәтижелер біркелкі емес (стандарт ауытқу ${fx(s)} балл): оқушылар арасындағы деңгей айырмашылығы үлкен, топпен саралап жұмыс істеген жөн.` : s <= 4 ? `Нәтижелер біркелкі (стандарт ауытқу ${fx(s)} балл).` : `Нәтижелердің шашырауы орташа (стандарт ауытқу ${fx(s)} балл).`); }
+  if (st.cls.length > 1) { const a = st.cls[0], b = st.cls[st.cls.length - 1]; out.push(`Ең жоғары орташа — <b>${esc(a.c)}</b> (${a.p}%), ең төмені — <b>${esc(b.c)}</b> (${b.p}%)${a.p - b.p >= 15 ? `: айырмашылық ${a.p - b.p} пайыздық тармақ` : ''}.`); }
+  const ks = st.kinds.slice().sort((a, b) => a.p - b.p); if (ks.length) out.push(`Ең әлсіз бөлім — <b>${ks[0].l}</b> (${ks[0].p}%), ең жақсысы — <b>${ks[ks.length - 1].l}</b> (${ks[ks.length - 1].p}%).`);
+  const imp = D.rows.filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta); if (imp.length) out.push(`${imp.length} оқушының нәтижесі өсті; ең көп өскен — <b>${esc(imp[0].s.name)}</b> (+${imp[0].delta} балл).`);
+  const low = D.ranked.filter(x => x.avg < 16); if (low.length) out.push(`${low.length} оқушының орташасы 40%-дан төмен («2»): қосымша жұмыс қажет.`);
+  if (D.missing.length) out.push(`${D.missing.length} оқушы берілген тесттерді әлі орындамаған.`);
+  if (st.rush) out.push(`${st.rush} жұмыс тым тез орындалған (уақыттың төрттен бірінен аз) және ұпайы төмен — жауаптар кездейсоқ белгіленген болуы мүмкін.`);
+  out.push('<span id="bd-concl-topic"></span>');
+  return `<ul class="concl">${out.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+function boardStats(D) {
+  const scores = D.res.map(r => r.sc), gr = { 5: 0, 4: 0, 3: 0, 2: 0 }; scores.forEach(s => gr[grade5(s)]++);
+  const n = scores.length, usp = pc(n - gr[2], n), qual = pc(gr[5] + gr[4], n);
+  const kinds = KINDS.map(([l, a, b]) => { let ok = 0, all = 0; D.res.forEach(r => { const u = unmask(r.m); for (let i = a; i < b; i++) { all++; if (u[i]) ok++; } }); return { l, p: pc(ok, all), q: b - a }; });
+  const byCls = classes(D.studs).map(c => { const ids = new Set(D.studs.filter(s => (s.cls || '—') === c).map(s => s.id)), sc = D.res.filter(r => ids.has(r.sid)).map(r => r.sc); return { c, n: sc.length, k: ids.size, p: pc(meanOf(sc), NQ), md: medianOf(sc), u: pc(sc.filter(s => s >= 16).length, sc.length), q: pc(sc.filter(s => s >= 26).length, sc.length) }; }).filter(x => x.n).sort((a, b) => b.p - a.p);
+  const rush = D.res.filter(r => { const t = testById(r.tid); return t && r.d < (t.mins || 25) * 15 && r.sc < 16; }).length;
+  return { scores, gr, usp, qual, kinds, cls: byCls, rush, part: D.rows.filter(x => x.n).length };
+}
+function boardFullHTML() {
+  const sc0 = boardScope(); if (S.bf.cls && !classes(sc0.studs).includes(S.bf.cls)) S.bf.cls = ''; if (S.bf.tid && !sc0.tests.some(t => t.id === S.bf.tid)) S.bf.tid = '';
+  const F = S.bf, D = boardData(F), st = boardStats(D), n = st.scores.length;
+  const head = filtersHTML(F);
+  if (!n) return head + `<div class="box"><h2>Көшбасшылар</h2>${leaderboardHTML(D, { cls: true })}</div>`;
+  const imp = D.rows.filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 5);
+  return head + `
+    <div class="box"><h2>Автоматты талдау</h2>${conclusionsHTML(D, st)}</div>
+    <div class="kpis kpis8">
+      <div class="kpi"><b>${n}</b><span>жұмыс</span></div><div class="kpi"><b>${st.part}/${D.studs.length}</b><span>оқушы қатысты</span></div>
+      <div class="kpi"><b>${fx(meanOf(st.scores))}</b><span>орташа балл</span></div><div class="kpi"><b>${fx(medianOf(st.scores))}</b><span>медиана</span></div>
+      <div class="kpi"><b>${fx(sdOf(st.scores))}</b><span>стандарт ауытқу</span></div><div class="kpi"><b>${Math.min(...st.scores)}–${Math.max(...st.scores)}</b><span>ең төмен – ең жоғары</span></div>
+      <div class="kpi"><b>${st.usp}%</b><span>үлгерім («3»–«5»)</span></div><div class="kpi"><b>${st.qual}%</b><span>сапа («4»–«5»)</span></div></div>
+    <div class="box"><h2>Көшбасшылар · ${D.ranked.length}</h2><p class="sub">Орын орташа ұпаймен анықталады; тең болса — тест саны көбі, сосын жылдамырағы жоғары.</p>${leaderboardHTML(D, { cls: !F.cls, fold: 15 })}
+      <div class="row"><button class="btn btn-sm" type="button" id="bd-csv">CSV жүктеу</button></div></div>
+    <div class="box"><h3>Ұпайлардың таралуы</h3><p class="sub">${n} жұмыс, ${NQ} балдық шкала бойынша.</p>${histHTML(st.scores)}</div>
+    <div class="box"><h3>Бағалар</h3><p class="sub">Пайыздан бағаға аудару: «5» — 85%-дан, «4» — 65%-дан, «3» — 40%-дан.</p><div class="meters">${[5, 4, 3, 2].map(g => meterRow(`«${g}» <span class="muted">${GRADE_TXT[g]}</span>`, pc(st.gr[g], n), `${st.gr[g]} · ${pc(st.gr[g], n)}%`)).join('')}</div></div>
+    ${st.cls.length > 1 ? `<div class="box"><h3>Сыныптарды салыстыру</h3><p class="sub">Орташа пайыз; астында — жұмыс саны, медиана, үлгерім мен сапа.</p><div class="meters">${st.cls.map(c => meterRow(`<b>${esc(c.c)}</b>`, c.p, c.p + '%', `${c.n} жұмыс · медиана ${fx(c.md)} · үлгерім ${c.u}% · сапа ${c.q}%`)).join('')}</div></div>` : ''}
+    <div class="box"><h3>Тапсырма түрлері бойынша</h3><p class="sub">Әр бөлімдегі дұрыс жауап үлесі.</p><div class="meters">${st.kinds.map(k => meterRow(`${k.l} <span class="muted">${k.q} сұрақ</span>`, k.p, k.p + '%')).join('')}</div></div>
+    <div class="box"><h3>Тақырыптар бойынша</h3><div id="bd-topics"><p class="sub">Есептелуде…</p></div></div>
+    ${imp.length ? `<div class="box"><h3>Ең көп өскендер</h3><p class="sub">Алғашқы және соңғы тест арасындағы айырма.</p><div class="meters">${imp.map(x => meterRow(`<b>${esc(x.s.name)}</b> <span class="muted">${esc(x.s.cls || '')}</span>`, pc(x.rs[x.n - 1].sc, NQ), `<span class="up">▲ +${x.delta}</span>`, `${x.rs[0].sc} → ${x.rs[x.n - 1].sc} балл`)).join('')}</div></div>` : ''}
+    ${D.missing.length ? `<div class="box"><h3>Тапсырмаған оқушылар · ${D.missing.length}</h3><p class="sub">${D.missing.map(x => esc(x.s.name) + (F.cls ? '' : ` <span class="muted">${esc(x.s.cls || '')}</span>`)).join(', ')}</p></div>` : ''}`;
+}
+async function fillTopics(D, token) {
+  const by = new Map();
+  for (const r of D.res) {
+    let arr = TOPIC_CACHE.get(r.k);
+    if (!arr) { const t = testById(r.tid); if (!t) continue; try { const V = await buildMixed(t.topics, seedFor(t, r.sid)), ok = unmask(r.m); arr = V.items.map((it, i) => [it.tp, ok[i]]); TOPIC_CACHE.set(r.k, arr); } catch (e) { continue; } }
+    arr.forEach(([tp, ok]) => { const x = by.get(tp) || { n: 0, ok: 0 }; x.n++; if (ok) x.ok++; by.set(tp, x); });
+  }
+  const el = $('bd-topics'); if (!el || token !== boardToken) return;
+  const list = [...by.entries()].map(([id, x]) => ({ id, p: pc(x.ok, x.n), n: x.n })).sort((a, b) => a.p - b.p || TMAP.get(a.id).ord - TMAP.get(b.id).ord);
+  if (!list.length) { el.innerHTML = '<p class="sub">Тақырыптық талдау үшін тест табылмады.</p>'; return; }
+  const row = x => meterRow(`<b>${esc(tLabel(x.id))}</b> ${esc(stripN((TMAP.get(x.id) || {}).title || ''))}`, x.p, x.p + '%', `${x.n} жауап`);
+  el.innerHTML = `<p class="sub">Ең төмен нәтижелі тақырыптар жоғарыда: оларды қайталау керек.</p><div class="meters">${list.slice(0, 6).map(row).join('')}</div>
+    ${list.length > 6 ? `<details class="more"><summary>Барлық тақырып · ${list.length}</summary><div class="meters">${list.slice(6).map(row).join('')}</div></details>` : ''}`;
+  const c = $('bd-concl-topic'); if (c && list.length > 1 && list[0].p < 60) c.parentNode.innerHTML = `Ең қиын тақырып — <b>${esc(tLabel(list[0].id))}</b> ${esc(stripN((TMAP.get(list[0].id) || {}).title || ''))} (${list[0].p}%): оны сабақта қайталаған жөн.`;
+  else if (c) c.parentNode.remove();
+}
+function bindBoard() {
+  app.querySelectorAll('[data-bf]').forEach(s => s.onchange = () => { S.bf[s.dataset.bf] = s.value; route(); });
+  const csv = $('bd-csv'); if (csv) csv.onclick = () => { const D = boardData(S.bf); saveCSV('reiting.csv', csvOf(['Орын', 'Оқушы', 'Сынып', 'Тест саны', 'Орташа ұпай', 'Пайыз', 'Баға', 'Ең жақсы', 'Өсім'], D.ranked.map(x => [x.rank, x.s.name, x.s.cls, x.n, fx(x.avg), pc(x.avg, NQ) + '%', grade5(x.avg), x.best, x.delta ?? ''])), csv); };
+  if ($('bd-topics')) { const tok = ++boardToken; fillTopics(boardData(S.bf), tok); }
+}
+function renderBoard() {
+  S.view = 'board';
+  app.innerHTML = `<div class="wrap wide"><section class="hello"><div class="eyebrow">${ME.k === 't' ? esc(ME.t.name) : 'Әкімші'}</div><h1>Көшбасшылар тақтасы</h1>
+    <p class="sub">Рейтинг пен статистика тіркелген нәтижелерден өзі есептеледі. Жаңа нәтиже кодтарын енгізгенде жаңарады.</p>
+    <div class="row"><button class="btn btn-sm btn-ghost" type="button" data-act="home">← Панельге</button></div></section>${boardFullHTML()}</div>`;
+  bindBoard();
+}
+// оқушы беті: өз сыныбының тақтасы
+function studentBoardHTML() {
+  if (!boardForStudents()) return '';
+  const D = boardData({ cls: '', tid: '', per: 'all' }), mine = D.ranked.find(x => x.s.id === ME.st.id);
+  const cm = D.res.length ? meanOf(D.res.map(r => r.sc)) : null;
+  return `<div class="box"><h2>${esc(ME.st.cls || '')} сыныбының көшбасшылары</h2>
+    ${mine ? `<p class="sub">Сенің орның: <b>${mine.rank}</b> / ${D.ranked.length} · орташаң <b>${fx(mine.avg)}</b>/${NQ}${cm !== null ? ` · сынып орташасы ${fx(cm)}` : ''}</p>` : D.ranked.length ? '<p class="sub">Тапсырманы орындасаң, сен де осы тізімге кіресің.</p>' : ''}
+    ${leaderboardHTML(D, { short: true, limit: 10 })}</div>`;
+}
+
 // ------------------------------------------------------------ мұғалім беті
 function renderTeacher() {
   S.view = 'teacher';
-  const t = ME.t, studs = studsOf(t), mine = ST.tests.filter(x => x.by === t.id || (x.sids || []).some(id => (t.studs || []).includes(id)));
+  const t = ME.t, studs = studsOf(t), mine = ST.tests.filter(x => x.by === t.id || (x.sids || []).some(id => linked(t, studentById(id))));
   const sids = new Set(studs.map(s => s.id)), res = ST.results.filter(r => sids.has(r.sid));
   app.innerHTML = `<div class="wrap wide"><section class="hello"><div class="eyebrow">Мұғалім</div><h1>${esc(t.name)}</h1>
       <p class="sub">${studs.length} оқушы · ${mine.length} тест · ${res.length} тіркелген нәтиже. ${canPublish ? 'Өзгерістер бірден сақталады.' : 'Жасаған тестіңізді оқушыларға «Тест коды» арқылы бірден беруге болады; барлығына көрінуі үшін «Әкімшіге код» жібересіз.'}</p></section>
     ${saveNotice ? `<div class="notice ${/орындалмады/.test(saveNotice) ? 'bad' : 'ok'}" style="margin-bottom:14px">${esc(saveNotice)}</div>` : ''}
     <div class="box"><h2>Аралас тест</h2><p class="sub">Бірнеше тақырыпты белгілеп, өз оқушыларыңызға ${NQ} сұрақтық тест беріңіз: 25 бір жауапты, 5 мәтінмен жұмыс, 5 сәйкестендіру, 5 көп жауапты.</p>
       <div class="row"><button class="btn btn-primary" type="button" data-act="builder">Аралас тест жасау</button></div></div>
+    <div class="box"><h2>Көшбасшылар тақтасы</h2><p class="sub">Оқушыларыңыздың рейтингі және нәтижелердің автоматты статистикалық талдауы: орташа, медиана, үлгерім, сапа, сыныптар мен тақырыптар бойынша.${res.length ? '' : ' Нәтиже кодтарын енгізгенде толады.'}</p>
+      <div class="row"><button class="btn btn-primary" type="button" data-act="board">Тақтаны ашу</button></div></div>
     <div class="box"><h2>Тесттерім · ${mine.length}</h2>${testsListHTML(mine)}</div>
     ${codeInputHTML()}
     <div class="box"><h2>Оқушыларым · ${studs.length}</h2>${studs.length ? studentsTableHTML(studs) : '<p class="sub">Сізге әлі оқушы бекітілмеген. Әкімшіге хабарласыңыз.</p>'}</div>
@@ -1072,10 +1244,10 @@ function bindCreds() {
     if (a === 'hide') { newCreds = []; SS.del('gq-newcreds'); route(); }
   });
 }
-const ADM_TABS = [['students', 'Оқушылар'], ['teachers', 'Мұғалімдер'], ['tests', 'Тесттер'], ['results', 'Нәтижелер'], ['logins', 'Логиндер'], ['settings', 'Баптаулар']];
+const ADM_TABS = [['students', 'Оқушылар'], ['teachers', 'Мұғалімдер'], ['tests', 'Тесттер'], ['results', 'Нәтижелер'], ['board', 'Рейтинг'], ['logins', 'Логиндер'], ['settings', 'Баптаулар']];
 function renderAdmin() {
   S.view = 'admin';
-  const body = { students: admStudentsHTML, teachers: admTeachersHTML, tests: () => `<div class="box"><h2>Аралас тест</h2><p class="sub">Тақырыптарды белгілеп, кез келген оқушыларға ${NQ} сұрақтық тест беріңіз.</p><div class="row"><button class="btn btn-primary" type="button" data-act="builder">Аралас тест жасау</button></div></div><div class="box"><h2>Барлық тест · ${ST.tests.length}</h2>${testsListHTML(ST.tests)}</div>`, results: admResultsHTML, logins: admLoginsHTML, settings: admSettingsHTML }[S.admTab]();
+  const body = { students: admStudentsHTML, teachers: admTeachersHTML, tests: () => `<div class="box"><h2>Аралас тест</h2><p class="sub">Тақырыптарды белгілеп, кез келген оқушыларға ${NQ} сұрақтық тест беріңіз.</p><div class="row"><button class="btn btn-primary" type="button" data-act="builder">Аралас тест жасау</button></div></div><div class="box"><h2>Барлық тест · ${ST.tests.length}</h2>${testsListHTML(ST.tests)}</div>`, results: admResultsHTML, board: boardFullHTML, logins: admLoginsHTML, settings: admSettingsHTML }[S.admTab]();
   app.innerHTML = `<div class="wrap wide"><section class="hello"><div class="eyebrow">География QUIZ</div><h1>Әкімші панелі</h1>
       <p class="sub">${canPublish ? 'Әр өзгеріс бірден сақталады (бет жаңарады).' : '<b>Бұл көріністе сақтау мүмкін емес:</b> өзгерістерді сақтау үшін платформаны claude.ai-да өз аккаунтыңызбен ашыңыз.'}</p></section>
     ${saveNotice ? `<div class="notice ${/орындалмады/.test(saveNotice) ? 'bad' : 'ok'}" style="margin-bottom:14px">${esc(saveNotice)}</div>` : ''}
@@ -1086,7 +1258,7 @@ function renderAdmin() {
   saveNotice = '';
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.admTab = b.dataset.tab; route(); });
   bindCreds();
-  ({ students: bindAdmStudents, teachers: bindAdmTeachers, tests: bindTestsList, results: bindCodeInput, logins: bindAdmLogins, settings: bindAdmSettings })[S.admTab]();
+  ({ students: bindAdmStudents, teachers: bindAdmTeachers, tests: bindTestsList, results: bindCodeInput, board: bindBoard, logins: bindAdmLogins, settings: bindAdmSettings })[S.admTab]();
 }
 // --- оқушылар
 function admStudentsHTML() {
@@ -1137,7 +1309,7 @@ function bindAdmStudents() {
 // --- мұғалімдер
 function admTeachersHTML() {
   return `<div class="box"><h2>Мұғалімдер · ${ST.teachers.length}</h2>${ST.teachers.length ? `<div class="tw"><table class="tbl cards"><thead><tr><th>Мұғалім</th><th>Логин</th><th>Оқушылары</th><th></th></tr></thead><tbody>${ST.teachers.slice().sort((a, b) => kk(a.name, b.name)).map(t => {
-      const ss = studsOf(t), byCls = classes(ss).map(c => `${esc(c)}: ${ss.filter(s => (s.cls || '—') === c).length}`).join(', '), pw = pwOf(t);
+      const ss = studsOf(t), tc = new Set(t.classes || []), byCls = classes(ss).map(c => `${tc.has(c) ? '<b>' + esc(c) + '</b>' : esc(c)}: ${ss.filter(s => (s.cls || '—') === c).length}`).join(', '), pw = pwOf(t);
       return `<tr><td data-l="Мұғалім"><b>${esc(t.name)}</b>${t.blocked ? ' <span class="pill bad">Жабық</span>' : ''}<br><span class="muted">${ST.tests.filter(x => x.by === t.id).length} тест</span></td><td data-l="Логин"><code>${esc(t.login)}</code>${pw ? ` <code>${esc(pw)}</code>` : ''}</td>
         <td data-l="Оқушылары">${ss.length ? `<b>${ss.length}</b> · ${byCls}` : '<span class="muted">бекітілмеген</span>'}</td>
         <td class="acts"><button class="btn btn-sm btn-primary" type="button" data-tact="studs" data-id="${t.id}">Оқушыларын бекіту</button><button class="linkbtn" type="button" data-tact="edit" data-id="${t.id}">Өзгерту</button><button class="linkbtn" type="button" data-tact="reset" data-id="${t.id}">Жаңа құпия сөз</button><button class="linkbtn danger" type="button" data-tact="del" data-id="${t.id}">Өшіру</button></td></tr>`;
@@ -1158,8 +1330,8 @@ function bindAdmTeachers() {
     const e1 = l0 ? checkLogin(l0) : ''; if (e1) { err.textContent = e1; $('te-login').focus(); return; }
     const e2 = p0 ? checkPass(p0) : ''; if (e2) { err.textContent = e2; $('te-pw').focus(); return; }
     $('te-add').disabled = true; $('te-add').textContent = 'Жасалып жатыр…';
-    const studs = pick ? [...pick.querySelectorAll('input[name=sp]:checked')].map(i => i.value) : [];
-    const t = { id: newId(), name, login: l0 || makeLogin(name, '-m'), studs, created: now() }, pw = p0 || genPass(8);
+    const { classes: tcls, studs } = pick ? readStudentPick(pick) : { classes: [], studs: [] };
+    const t = { id: newId(), name, login: l0 || makeLogin(name, '-m'), classes: tcls, studs, created: now() }, pw = p0 || genPass(8);
     await setPass(t, pw); ST.teachers.push(t);
     addCreds([{ id: t.id, role: 'Мұғалім', name, cls: '', login: t.login, pw }]); route(); changed();
   };
@@ -1167,10 +1339,10 @@ function bindAdmTeachers() {
     const t = teacherById(b.dataset.id); if (!t) return;
     const a = b.dataset.tact;
     if (a === 'studs') {
-      openModal(`<h3>${esc(t.name)}: оқушылары</h3><p class="sub">Сыныпты түгел не жеке оқушыларды белгілеңіз. Бір оқушы бірнеше мұғалімге бекітіле алады.</p>${studentPickHTML(ST.students, t.studs || [])}
+      openModal(`<h3>${esc(t.name)}: оқушылары</h3><p class="sub">Сынып жолындағы белгі сыныпты түгел тіркейді: ол сыныпқа кейін қосылған оқушы да мұғалімге өзі бекітіледі. Жеке оқушыларды да белгілеуге болады.</p>${studentPickHTML(ST.students, t.studs || [], t.classes || [])}
         <div class="row" style="position:sticky;bottom:-22px;background:var(--surface);padding:10px 0"><button class="btn btn-primary" data-m="ok">Бекіту</button><button class="btn" data-m="close">Бас тарту</button></div>`, (act, btn, m) => {
         if (act !== 'ok') return;
-        t.studs = [...m.querySelectorAll('input[name=sp]:checked')].map(i => i.value); closeModal(); route(); changed();
+        const r = readStudentPick(m); t.classes = r.classes; t.studs = r.studs; closeModal(); route(); changed();
       }, true);
       bindStudentPick(layer);
     }
@@ -1223,7 +1395,9 @@ function bindAdmLogins() {
 // --- баптаулар: әкімші логині мен құпия сөзі
 function admSettingsHTML() {
   const locked = ST.vault && !VAULT.key;
-  return `<div class="box"><h3>Әкімші логині мен құпия сөзі</h3>
+  return `<div class="box"><h3>Оқушыларға көрінетін рейтинг</h3><p class="sub">Қосулы болса, оқушы өз сыныбының алғашқы 10 көшбасшысын (аты мен тегінің бас әрпі) және өз орнын көреді. Толық статистиканы тек мұғалім мен әкімші көреді.</p>
+    <label class="check" style="padding-left:0"><input type="checkbox" id="opt-board"${boardForStudents() ? ' checked' : ''}><span>Оқушыларға сынып рейтингін көрсету</span></label></div>
+    <div class="box"><h3>Әкімші логині мен құпия сөзі</h3>
     <p class="sub">Қазіргі логин: <code>${esc(ST.admin ? ST.admin.login : '—')}</code>. Құпия сөз құпия сөздер сейфін де ашады.</p>
     ${locked ? `<div class="notice">Сейф жабық (claude.ai иесі ретінде құпия сөзсіз кірдіңіз). Қазіргі құпия сөзді білсеңіз, «Логиндер» бөлімінде сейфті ашып, содан кейін өзгертіңіз. Ұмытсаңыз, жаңа құпия сөз орнатқанда сейф тазаланады: логиндер жұмыс істей береді, тек олардың құпия сөздерін қайта көру мүмкін болмайды (керегінде «Жаңа құпия сөз» жасайсыз).</div>` : ''}
     <div class="fgrid"><label class="field">Жаңа логин<input id="ad-l" value="${esc(ST.admin ? ST.admin.login : 'admin')}" autocapitalize="none" spellcheck="false" maxlength="30"></label>
@@ -1232,6 +1406,7 @@ function admSettingsHTML() {
     <div class="err" id="ad-err"></div><div class="row"><button class="btn btn-primary" type="button" id="ad-save">${locked ? 'Орнату (сейф тазаланады)' : 'Өзгерту'}</button></div></div>`;
 }
 function bindAdmSettings() {
+  $('opt-board').onchange = e => { ST.opts = Object.assign({}, ST.opts, { board: e.target.checked ? 'class' : 'off' }); changed(); };
   $('ad-save').onclick = async () => {
     const l = cleanCred($('ad-l').value).toLowerCase(), a = $('ad-p1').value, b = $('ad-p2').value, err = $('ad-err');
     if (!/^[a-z0-9._-]{3,30}$/.test(l)) { err.textContent = 'Логин латын әріптері мен сандардан тұрсын (3–30 таңба).'; return; }
@@ -1265,6 +1440,7 @@ document.addEventListener('click', e => {
       takeTest(tt); break;
     }
     case 'builder': S.bmode = 'assign'; S.sel.clear(); go('builder'); break;
+    case 'board': go('board'); break;
     case 'builder-practice': S.bmode = 'practice'; S.sel.clear(); go('builder'); break;
     case 'pick': if (S.view === 'work') workPick(+t.dataset.o); else if (S.view === 'quiz') pick(+t.dataset.o); break;
     case 'mpick': if (S.view === 'work') workMpick(+t.dataset.l, +t.dataset.r); else if (S.view === 'quiz') mpick(+t.dataset.l, +t.dataset.r); break;
@@ -1299,7 +1475,7 @@ restore();
 if (ME) {
   loadOps();
   const m = SS.get('gq-view', null); SS.del('gq-view');
-  if (m) { if (m.admTab) S.admTab = m.admTab; if (m.admCls !== undefined) S.admCls = m.admCls; if (m.pickG) S.pickG = m.pickG; if (m.bmode) S.bmode = m.bmode; S.sel = new Set(m.sel || []); if (m.view) S.view = m.view; }
+  if (m) { if (m.admTab) S.admTab = m.admTab; if (m.admCls !== undefined) S.admCls = m.admCls; if (m.pickG) S.pickG = m.pickG; if (m.bmode) S.bmode = m.bmode; if (m.bf) S.bf = Object.assign({ cls: '', tid: '', per: 'all' }, m.bf); S.sel = new Set(m.sel || []); if (m.view) S.view = m.view; }
   const vk = SS.get('gq-vk', null);
   if (ME.k === 'a' && vk && ST.vault) vaultUse(fromB64(vk)).then(() => { if (S.view === 'admin') route(); }).catch(() => SS.del('gq-vk'));
   const att = LS.get(UK('att'), null);

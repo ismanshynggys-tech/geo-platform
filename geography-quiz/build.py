@@ -1,13 +1,17 @@
-"""7 және 8-сыныптың География тесттерін бір интерактивті QUIZ сайтына жинайды.
+"""7 және 8-сыныптың География тесттерін оқушы / мұғалім / әкімші жүйесі бар бір QUIZ сайтына жинайды.
 
 Әр сыныптың деректері өз бумасынан алынады (geography-7-tests, geography-8-tests),
 нұсқалардағы жауап реті Word/PDF нұсқаларымен бірдей (сол сыныптың gbuild.shuffle).
 
-Қолданылуы: python3 geography-quiz/build.py <out_dir>
-  <out_dir>/site/     – claude.ai Artifact үшін: index.html, data/<сынып>/s*.json, img/<сынып>/*.webp
-  <out_dir>/offline/  – интернетсіз ашылатын нұсқа: index.html (деректер ішінде), img/
+Қолданылуы: python3 geography-quiz/build.py <out_dir> [--state state.json]
+  <out_dir>/site/  – claude.ai Artifact үшін: index.html (бет + аккаунттар күйі), app/quiz.js, app/quiz.css,
+                     data/<сынып>/s*.json, img/<сынып>/*.webp
+  --state          – беттің ішіне жазылатын бастапқы күй (аккаунттар); tools/make_state.mjs жасайды.
+                     Оқушылардың аты-жөні мен хэштері репозиторийге салынбайды.
+Жарияланғаннан кейін күйді бет өзі жаңартады (artifact capability): ол үшін app/app.js ішіндегі TEMPLATE
+дәл осы index.html-дің %%STATE%% орны бар нұсқасы.
 """
-import importlib.util, json, os, re, shutil, sys
+import hashlib, importlib.util, json, os, re, shutil, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +34,12 @@ def convert_images(ids, src_dir, dst_dir, rel):
     os.makedirs(dst_dir, exist_ok=True)
     meta = {}
     for i in sorted(ids):
-        with Image.open(os.path.join(src_dir, i + '.png')) as im:
+        src, dst = os.path.join(src_dir, i + '.png'), os.path.join(dst_dir, i + '.webp')
+        if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):   # бұрын жасалған
+            with Image.open(dst) as im:
+                meta[i] = {'src': f'{rel}/{i}.webp', 'w': im.width, 'h': im.height}
+            continue
+        with Image.open(src) as im:
             im.load()
             if im.mode not in ('RGB', 'RGBA'):
                 im = im.convert('RGBA' if 'transparency' in im.info else 'RGB')
@@ -85,9 +94,12 @@ def grade_sections(G, site):
     return out, len(used)
 
 
-def build(out):
-    site, offline = os.path.join(out, 'site'), os.path.join(out, 'offline')
-    index, sections, nimg = [], [], 0
+PLATFORM_URL = 'https://claude.ai/artifact/6Wt5maSw1hhTKakam1q6sB'
+
+
+def build(out, state_path=None):
+    site = os.path.join(out, 'site')
+    index, nimg = [], 0
     for G in GRADES:
         secs, k = grade_sections(G, site)
         nimg += k
@@ -95,33 +107,35 @@ def build(out):
             os.makedirs(os.path.join(site, os.path.dirname(file)), exist_ok=True)
             with open(os.path.join(site, file), 'w', encoding='utf-8') as f:
                 json.dump(topics, f, ensure_ascii=False, separators=(',', ':'))
-            sections.append(topics)
             index.append({'g': G['g'], 'sec': title, 'file': file,
                           'topics': [{'id': t['id'], 'n': t['n'], 'title': t['title']} for t in topics]})
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     grades = [{'g': G['g'], 'name': G['name'], 'book': G['book']} for G in GRADES]
-    page = tpl.replace('/*__INDEX__*/[]', js(index)).replace('/*__GRADES__*/[]', js(grades))
+    src = open(os.path.join(HERE, 'app', 'app.js'), encoding='utf-8').read()
+    css = open(os.path.join(HERE, 'app', 'quiz.css'), encoding='utf-8').read()
+    page = open(os.path.join(HERE, 'app', 'page.html'), encoding='utf-8').read()
+    ver = hashlib.sha256((src + css + page + js(index)).encode()).hexdigest()[:10]
+    page = page.replace('%%V%%', ver)
+    code = (src.replace('/*__INDEX__*/[]', js(index)).replace('/*__GRADES__*/[]', js(grades))
+            .replace("/*__TEMPLATE__*/''", js(page)).replace("/*__URL__*/''", js(PLATFORM_URL)))
+    assert '/*__' not in code
+    state = {'v': 1}
+    if state_path:
+        state = json.load(open(state_path, encoding='utf-8'))
+    os.makedirs(os.path.join(site, 'app'), exist_ok=True)
+    with open(os.path.join(site, 'app', 'quiz.js'), 'w', encoding='utf-8') as f:
+        f.write(code)
+    with open(os.path.join(site, 'app', 'quiz.css'), 'w', encoding='utf-8') as f:
+        f.write(css)
     with open(os.path.join(site, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(page)
-
-    # Интернетсіз нұсқа: толық құжат қаңқасы + деректер беттің ішінде.
-    os.makedirs(offline, exist_ok=True)
-    head = ('<!doctype html>\n<html lang="kk">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
-            'body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n'
-            f'<script>window.GEO_DATA={js(sections)};</script>\n</head>\n<body>\n')
-    with open(os.path.join(offline, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(head + page + '\n</body>\n</html>\n')
-    shutil.rmtree(os.path.join(offline, 'img'), ignore_errors=True)
-    shutil.copytree(os.path.join(site, 'img'), os.path.join(offline, 'img'))
-
+        f.write(page.replace('%%STATE%%', js(state).replace('<', '\\u003c')))
     for G in GRADES:
         nt = sum(len(x['topics']) for x in index if x['g'] == G['g'])
         print(f"{G['name']}: {sum(1 for x in index if x['g'] == G['g'])} бөлім, {nt} тақырып, {nt * 3} нұсқа")
-    print(f'{nimg} сурет -> {out}')
+    print(f"{nimg} сурет, нұсқа {ver}, {len(state.get('students', []))} оқушы -> {site}")
 
 
 if __name__ == '__main__':
-    build(sys.argv[1])
+    a = sys.argv[1:]
+    st = a[a.index('--state') + 1] if '--state' in a else None
+    build(a[0], st)

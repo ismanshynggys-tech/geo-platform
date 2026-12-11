@@ -38,7 +38,8 @@ async function aesFrom(pass, salt, it) {
   return subtle.deriveKey({ name: 'PBKDF2', salt: fromB64(salt), iterations: it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
 
-const [rosterPath, outDir, teacherName = 'География мұғалімі'] = process.argv.slice(2);
+// Мұғалімдерді әкімші өзі ашады; аты берілсе ғана бір мұғалім бірден жасалады.
+const [rosterPath, outDir, teacherName = ''] = process.argv.slice(2);
 if (!rosterPath || !outDir) { console.error('node make_state.mjs roster.json out_dir ["Мұғалімнің аты"]'); process.exit(2); }
 const roster = JSON.parse(readFileSync(rosterPath, 'utf8'));
 mkdirSync(outDir, { recursive: true });

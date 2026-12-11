@@ -79,6 +79,14 @@ const testById = id => ST.tests.find(t => t.id === id);
 const studsOf = t => (t.studs || []).map(studentById).filter(Boolean);
 const teachersOf = sid => ST.teachers.filter(t => (t.studs || []).includes(sid));
 const allLogins = () => new Set([...ST.students, ...ST.teachers, ...(ST.admin ? [ST.admin] : [])].map(a => a.login));
+const LOGIN_OK = /^[a-z0-9][a-z0-9._-]{2,31}$/;
+function checkLogin(l, self) {
+  if (/[а-яёәғқңөұүһі]/.test(l)) return 'Логинді латын әріптерімен жазыңыз.';
+  if (!LOGIN_OK.test(l)) return 'Логин 3–32 таңба болсын: латын әріптері, сандар, нүкте, сызықша.';
+  if ([...ST.students, ...ST.teachers, ...(ST.admin ? [ST.admin] : [])].some(a => a !== self && a.login === l)) return `«${l}» логині бос емес, басқасын жазыңыз.`;
+  return '';
+}
+const checkPass = p => p.length < 6 ? 'Құпия сөз кемінде 6 таңба болсын.' : /\s/.test(p) ? 'Құпия сөзде бос орын болмасын.' : p.length > 40 ? 'Құпия сөз 40 таңбадан аспасын.' : '';
 const classes = list => [...new Set(list.map(s => s.cls || '—'))].sort(kk);
 const byClsName = (a, b) => kk(a.cls || '', b.cls || '') || kk(a.name, b.name);
 const firstName = s => (s.name.split(/\s+/)[1] || s.name.split(/\s+/)[0] || '');
@@ -1037,7 +1045,7 @@ function makeLogin(name, suffix = '') {
   return l;
 }
 let newCreds = SS.get('gq-newcreds', []);
-function addCreds(rows) { newCreds = rows.concat(newCreds); SS.set('gq-newcreds', newCreds); }
+function addCreds(rows) { const ids = new Set(rows.map(r => r.id).filter(Boolean)); newCreds = rows.concat(newCreds.filter(c => !c.id || !ids.has(c.id))); SS.set('gq-newcreds', newCreds); }
 const credRow = (role, a) => ({ role, name: a.name, cls: a.cls || '', login: a.login, pw: pwOf(a) });
 const allCredRows = () => [...ST.teachers.slice().sort((a, b) => kk(a.name, b.name)).map(a => credRow('Мұғалім', a)), ...ST.students.slice().sort(byClsName).map(a => credRow('Оқушы', a))];
 const credsCSV = rows => csvOf(['Кім', 'Аты-жөні', 'Сынып', 'Логин', 'Құпия сөз'], rows.map(c => [c.role, c.name, c.cls, c.login, c.pw]));
@@ -1109,13 +1117,13 @@ function bindAdmStudents() {
     if (!names.length) { $('sa-err').textContent = 'Кемінде бір оқушының атын жазыңыз.'; return; }
     $('sa-add').disabled = true; $('sa-add').textContent = 'Жасалып жатыр…';
     const add = [];
-    for (const n of names) { const acc = { id: newId(), name: n, cls, login: makeLogin(n), created: now() }, pw = genPass(6); await setPass(acc, pw); ST.students.push(acc); add.push({ role: 'Оқушы', name: n, cls, login: acc.login, pw }); }
+    for (const n of names) { const acc = { id: newId(), name: n, cls, login: makeLogin(n), created: now() }, pw = genPass(6); await setPass(acc, pw); ST.students.push(acc); add.push({ id: acc.id, role: 'Оқушы', name: n, cls, login: acc.login, pw }); }
     addCreds(add); S.admCls = cls; route(); changed();
   };
   app.querySelectorAll('[data-sact]').forEach(b => b.onclick = async () => {
     const s = studentById(b.dataset.id); if (!s) return;
     const a = b.dataset.sact;
-    if (a === 'reset') { if (!confirm(`${s.name} үшін жаңа құпия сөз жасалсын ба?`)) return; const pw = genPass(6); await setPass(s, pw); addCreds([{ role: 'Оқушы', name: s.name, cls: s.cls, login: s.login, pw }]); route(); changed(); }
+    if (a === 'reset') { if (!confirm(`${s.name} үшін жаңа құпия сөз жасалсын ба?`)) return; const pw = genPass(6); await setPass(s, pw); addCreds([{ id: s.id, role: 'Оқушы', name: s.name, cls: s.cls, login: s.login, pw }]); route(); changed(); }
     if (a === 'del') { if (!confirm(`${s.name} өшірілсін бе? Оның нәтижелері де өшеді.`)) return; ST.students = ST.students.filter(x => x !== s); ST.results = ST.results.filter(r => r.sid !== s.id); ST.teachers.forEach(t => { t.studs = (t.studs || []).filter(id => id !== s.id); }); ST.tests.forEach(t => { t.sids = (t.sids || []).filter(id => id !== s.id); }); route(); changed(); }
     if (a === 'edit') openModal(`<h3>Оқушыны өзгерту</h3><label class="field">Аты-жөні<input name="n" value="${esc(s.name)}" maxlength="80"></label><label class="field">Сынып<input name="c" value="${esc(s.cls || '')}" maxlength="20"></label>
       <label class="check" style="padding-left:0"><input type="checkbox" name="b"${s.blocked ? ' checked' : ''}><span>Кіруді уақытша жабу</span></label>
@@ -1133,17 +1141,27 @@ function admTeachersHTML() {
       return `<tr><td data-l="Мұғалім"><b>${esc(t.name)}</b>${t.blocked ? ' <span class="pill bad">Жабық</span>' : ''}<br><span class="muted">${ST.tests.filter(x => x.by === t.id).length} тест</span></td><td data-l="Логин"><code>${esc(t.login)}</code>${pw ? ` <code>${esc(pw)}</code>` : ''}</td>
         <td data-l="Оқушылары">${ss.length ? `<b>${ss.length}</b> · ${byCls}` : '<span class="muted">бекітілмеген</span>'}</td>
         <td class="acts"><button class="btn btn-sm btn-primary" type="button" data-tact="studs" data-id="${t.id}">Оқушыларын бекіту</button><button class="linkbtn" type="button" data-tact="edit" data-id="${t.id}">Өзгерту</button><button class="linkbtn" type="button" data-tact="reset" data-id="${t.id}">Жаңа құпия сөз</button><button class="linkbtn danger" type="button" data-tact="del" data-id="${t.id}">Өшіру</button></td></tr>`;
-    }).join('')}</tbody></table></div>` : '<p class="sub">Әзірге мұғалім жоқ.</p>'}</div>
-    <div class="box"><h3>Мұғалім қосу</h3><p class="sub">Мұғалім өзіне бекітілген оқушыларға аралас тест береді және олардың нәтижесін көреді.</p>
-      <label class="field">Аты-жөні (әр жолға бір мұғалім)<textarea id="te-names" rows="3" placeholder="Әлия Қасымқызы"></textarea></label>
+    }).join('')}</tbody></table></div>` : '<p class="sub">Әзірге мұғалім жоқ. Төмендегі формамен мұғалімге логин ашыңыз.</p>'}</div>
+    <div class="box" id="te-form"><h3>Мұғалімге логин ашу</h3><p class="sub">Логин мен құпия сөзді өзіңіз жазыңыз немесе бос қалдырыңыз: бос болса, өзі жасалады. Мұғалім тек өзіне бекітілген оқушыларға тест береді.</p>
+      <label class="field">Аты-жөні<input id="te-name" maxlength="80" placeholder="Қасымова Әлия Серікқызы" autocomplete="off"></label>
+      <div class="fgrid"><label class="field">Логин<input id="te-login" maxlength="32" placeholder="бос болса, өзі жасалады" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Құпия сөз<input id="te-pw" maxlength="40" placeholder="бос болса, өзі жасалады" autocapitalize="none" autocomplete="new-password" spellcheck="false"></label></div>
+      ${ST.students.length ? `<details class="more" id="te-pick"><summary>Оқушыларын бірден бекіту <span class="muted">(кейін де болады)</span></summary>${studentPickHTML(ST.students, [])}</details>` : ''}
+      <div class="err" id="te-err"></div>
       <div class="row"><button class="btn btn-primary" type="button" id="te-add">Логин ашу</button></div></div>`;
 }
 function bindAdmTeachers() {
+  const pick = $('te-pick'); if (pick) bindStudentPick(pick);
   $('te-add').onclick = async () => {
-    const names = $('te-names').value.split('\n').map(x => x.trim()).filter(Boolean); if (!names.length) return;
-    $('te-add').disabled = true; const add = [];
-    for (const n of names) { const t = { id: newId(), name: n, login: makeLogin(n, '-m'), studs: [], created: now() }, pw = genPass(8); await setPass(t, pw); ST.teachers.push(t); add.push({ role: 'Мұғалім', name: n, cls: '', login: t.login, pw }); }
-    addCreds(add); route(); changed();
+    const err = $('te-err'), name = $('te-name').value.replace(/\s+/g, ' ').trim(), l0 = $('te-login').value.trim().toLowerCase(), p0 = $('te-pw').value.trim();
+    if (!name) { err.textContent = 'Мұғалімнің аты-жөнін жазыңыз.'; $('te-name').focus(); return; }
+    const e1 = l0 ? checkLogin(l0) : ''; if (e1) { err.textContent = e1; $('te-login').focus(); return; }
+    const e2 = p0 ? checkPass(p0) : ''; if (e2) { err.textContent = e2; $('te-pw').focus(); return; }
+    $('te-add').disabled = true; $('te-add').textContent = 'Жасалып жатыр…';
+    const studs = pick ? [...pick.querySelectorAll('input[name=sp]:checked')].map(i => i.value) : [];
+    const t = { id: newId(), name, login: l0 || makeLogin(name, '-m'), studs, created: now() }, pw = p0 || genPass(8);
+    await setPass(t, pw); ST.teachers.push(t);
+    addCreds([{ id: t.id, role: 'Мұғалім', name, cls: '', login: t.login, pw }]); route(); changed();
   };
   app.querySelectorAll('[data-tact]').forEach(b => b.onclick = async () => {
     const t = teacherById(b.dataset.id); if (!t) return;
@@ -1156,13 +1174,22 @@ function bindAdmTeachers() {
       }, true);
       bindStudentPick(layer);
     }
-    if (a === 'reset') { if (!confirm(`${t.name} үшін жаңа құпия сөз жасалсын ба?`)) return; const pw = genPass(8); await setPass(t, pw); addCreds([{ role: 'Мұғалім', name: t.name, cls: '', login: t.login, pw }]); route(); changed(); }
+    if (a === 'reset') { if (!confirm(`${t.name} үшін жаңа құпия сөз жасалсын ба?`)) return; const pw = genPass(8); await setPass(t, pw); addCreds([{ id: t.id, role: 'Мұғалім', name: t.name, cls: '', login: t.login, pw }]); route(); changed(); }
     if (a === 'del') { if (!confirm(`${t.name} өшірілсін бе? Оның берген тесттері мен нәтижелер сақталады.`)) return; ST.teachers = ST.teachers.filter(x => x !== t); route(); changed(); }
     if (a === 'edit') openModal(`<h3>Мұғалімді өзгерту</h3><label class="field">Аты-жөні<input name="n" value="${esc(t.name)}" maxlength="80"></label>
+      <label class="field">Логин<input name="l" value="${esc(t.login)}" maxlength="32" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+      <label class="field">Жаңа құпия сөз<input name="p" maxlength="40" placeholder="өзгертпесеңіз, бос қалдырыңыз" autocapitalize="none" autocomplete="new-password" spellcheck="false"></label>
       <label class="check" style="padding-left:0"><input type="checkbox" name="b"${t.blocked ? ' checked' : ''}><span>Кіруді уақытша жабу</span></label>
-      <div class="row"><button class="btn btn-primary" data-m="ok">Сақтау</button><button class="btn" data-m="close">Бас тарту</button></div>`, (act, btn, m) => {
+      <div class="err" data-err></div>
+      <div class="row"><button class="btn btn-primary" data-m="ok">Сақтау</button><button class="btn" data-m="close">Бас тарту</button></div>`, async (act, btn, m) => {
       if (act !== 'ok') return;
-      const n = m.querySelector('[name=n]').value.trim(); if (n) t.name = n; t.blocked = m.querySelector('[name=b]').checked;
+      const er = m.querySelector('[data-err]'), n = m.querySelector('[name=n]').value.replace(/\s+/g, ' ').trim(), l = m.querySelector('[name=l]').value.trim().toLowerCase(), p = m.querySelector('[name=p]').value.trim();
+      const e = (l !== t.login ? checkLogin(l, t) : '') || (p ? checkPass(p) : ''); if (e) { er.textContent = e; return; }
+      btn.disabled = true;
+      const credsChanged = l !== t.login || !!p;
+      if (n) t.name = n; t.login = l; t.blocked = m.querySelector('[name=b]').checked;
+      if (p) await setPass(t, p);
+      if (credsChanged) { const pw = p || pwOf(t); if (pw) addCreds([{ id: t.id, role: 'Мұғалім', name: t.name, cls: '', login: t.login, pw }]); }
       ST.tests.forEach(x => { if (x.by === t.id) x.byName = t.name; }); closeModal(); route(); changed();
     });
   });

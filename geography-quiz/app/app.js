@@ -1,4 +1,4 @@
-/* География QUIZ: 7–8-сынып тесттері, оқушы / мұғалім / әкімші жүйесімен.
+/* География QUIZ: 7–11-сынып тесттері, оқушы / мұғалім / әкімші жүйесімен.
  *
  * Барлық аккаунт, тест және тіркелген нәтиже осы беттің ішіндегі #gq-state JSON-да тұрады. Әкімші (claude.ai-дағы иесі не
  * өңдеу құқығы бар адам) өзгерткенде бет өзінің жаңа нұсқасын жариялайды (artifact capability); data/ және img/ файлдары
@@ -17,7 +17,7 @@ const PLATFORM_URL = /*__URL__*/'';
 const SKELETON = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
 const EMBED = window.GEO_DATA || null;
 const NQ = 40;
-const COMPO = [['S', 25, 'бір жауапты'], ['C', 5, 'мәтінмен жұмыс'], ['P', 5, 'сәйкестендіру'], ['M', 5, 'көп жауапты']];
+const COMPO = [['S', 'бір жауапты'], ['C', 'мәтінмен жұмыс'], ['P', 'сәйкестендіру'], ['M', 'көп жауапты']];
 
 const $ = id => document.getElementById(id);
 const app = $('app'), layer = $('layer'), topEl = $('top'), saveEl = $('savebar');
@@ -99,7 +99,7 @@ const TOPICS = [];
 INDEX.forEach((sec, si) => sec.topics.forEach((t, ti) => TOPICS.push(Object.assign({}, t, { g: sec.g, si, ti, sec: sec.sec, ord: TOPICS.length }))));
 const TMAP = new Map(TOPICS.map(t => [t.id, t]));
 const gradeOf = id => GRADES.find(G => G.g === String(id).split('-')[0]) || GRADES[0];
-const stripN = title => { const m = /^§\s*\d+\.\s*/.exec(title); return m ? title.slice(m[0].length) : title; };
+const stripN = title => { const m = /^§\s*\d+(?:\s*[–-]\s*\d+)?\.\s*/.exec(title); return m ? title.slice(m[0].length) : title; };
 const tLabel = id => { const t = TMAP.get(id); return t ? `${t.g}-сын. §${t.n}` : id; };
 function topicsSummary(ids) {
   const by = {};
@@ -112,7 +112,22 @@ function loadSection(si) {
   if (EMBED) return (cache[si] = Promise.resolve(EMBED[si]));
   return (cache[si] = fetch(INDEX[si].file).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete cache[si]; throw e; }));
 }
-async function loadTopic(id) { const t = TMAP.get(id); if (!t) throw new Error('тақырып табылмады'); return (await loadSection(t.si))[t.ti]; }
+// 9–11-сынып суреттері img/<сынып>/p*.json жинақтарында (base64 webp): тақырып ашылғанда керек жинақтар жүктеліп,
+// әр суретке src (data: URL) қойылады. 7–8-сынып суреттерінде src бірден бар.
+const packs = {};
+const loadPack = f => packs[f] || (packs[f] = fetch(f).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete packs[f]; throw e; }));
+async function withPics(topic) {
+  if (topic._pics) return topic;
+  const imgs = [];
+  topic.v.forEach(V => { V.items.forEach(it => { if (it.img && it.img.pk) imgs.push(it.img); }); (V.ctx || []).forEach(c => { if (c && c.img && c.img.pk) imgs.push(c.img); }); });
+  const need = [...new Set(imgs.map(x => x.pk))], got = await Promise.all(need.map(loadPack)), P = {};
+  need.forEach((f, i) => { P[f] = got[i]; });
+  imgs.forEach(x => { if (!x.src) { const b = P[x.pk][x.k]; if (!b) throw new Error('сурет табылмады'); x.src = 'data:image/webp;base64,' + b; } });
+  topic._pics = true;
+  return topic;
+}
+// pics=false: суреттер керек емес (статистика, алдын ала тексеру), жинақтар жүктелмейді
+async function loadTopic(id, pics = true) { const t = TMAP.get(id); if (!t) throw new Error('тақырып табылмады'); const T = (await loadSection(t.si))[t.ti]; return pics ? withPics(T) : T; }
 
 // ------------------------------------------------------------ аралас тест: таңдалған тақырыптардан 40 сұрақ (25+5+5+5)
 // Әр тақырыптан бір нұсқа алынады (бір нұсқаның сұрақтары бір-біріне жауап ашпайтындай тексерілген), сұрақтар тақырыптарға
@@ -120,13 +135,22 @@ async function loadTopic(id) { const t = TMAP.get(id); if (!t) throw new Error('
 function prng(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const shuf = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const kindOf = it => it.t === 'p' ? 'P' : it.t === 'm' ? 'M' : (it.c !== null && it.c !== undefined) ? 'C' : 'S';
-async function buildMixed(topics, seed) {
+// Аралас тест құрамы тек тақырыптар тізіміне тәуелді: 7–8 нұсқаларында 25+5+5+5, 9–11 нұсқаларында 28+3+4+5.
+// Мәтінмен жұмыс бір тақырыптың мәтінінен алынады (ең қысқа мәтін блогына дейін), жетпеген сұрақ бір жауаптылармен толады.
+function layoutOf(ids) {
+  const T = (ids || []).map(id => TMAP.get(id)).filter(t => t && t.k);
+  if (!T.length) return { S: 25, C: 5, P: 5, M: 5 };
+  const C = Math.min(...T.map(t => t.k[1])), P = Math.min(5, T.reduce((a, t) => a + t.k[2], 0)), M = Math.min(5, T.reduce((a, t) => a + t.k[3], 0));
+  return { S: NQ - C - P - M, C, P, M };
+}
+const kindRanges = ids => { const L = layoutOf(ids), a = L.S, b = a + L.C, c = b + L.P; return [['Бір жауапты', 0, a], ['Мәтінмен жұмыс', a, b], ['Сәйкестендіру', b, c], ['Көп жауапты', c, NQ]]; };
+async function buildMixed(topics, seed, pics = true) {
   const ids = [...new Set(topics)].filter(id => TMAP.has(id)).sort((a, b) => TMAP.get(a).ord - TMAP.get(b).ord);
   if (!ids.length) throw new Error('тақырып таңдалмаған');
   const r = prng(seed >>> 0);
   const T = [];
   for (const id of ids) {
-    const topic = await loadTopic(id);
+    const topic = await loadTopic(id, pics);
     const vi = Math.floor(r() * topic.v.length), V = topic.v[vi];
     const pools = { S: [], C: [], P: [], M: [] };
     V.items.forEach((it, i) => pools[kindOf(it)].push(i));
@@ -147,7 +171,8 @@ async function buildMixed(topics, seed) {
   };
   // 25 бір жауапты сұрақ тақырыптарға кезекпен бөлінеді (әр тақырып қамтылады), содан кейін суретті сұрақтар саны
   // таңдалған нұсқалардағы орташа санға (көбіне 4) келтіріледі: ауыстыру тек сол тақырыптың ішінде жасалады
-  const S = pick('S', 25, 0);
+  const L = layoutOf(ids);
+  const S = pick('S', L.S, 0);
   const nI = Math.round(T.reduce((a, t) => a + t.V.items.filter(it => kindOf(it) === 'S' && it.img).length, 0) / T.length);
   const used = new Set(S.map(x => x.ti + ':' + x.ix));
   let cnt = S.filter(isImg).length;
@@ -160,10 +185,10 @@ async function buildMixed(topics, seed) {
     used.delete(x.ti + ':' + x.ix); used.add(x.ti + ':' + alt); x.ix = alt; cnt += want ? 1 : -1;
   }
   S.sort(cmp);
-  const P = pick('P', 5, 25).sort(cmp), M = pick('M', 5, 30).sort(cmp);
+  const P = pick('P', L.P, L.S).sort(cmp), M = pick('M', L.M, L.S + L.P).sort(cmp);
   const cti = order[Math.floor(r() * T.length)], cT = T[cti];
   const copy = (x, c) => Object.assign({}, T[x.ti].V.items[x.ix], { tp: T[x.ti].id, c });
-  const items = [...S.map(x => copy(x, null)), ...cT.pools.C.map(ix => copy({ ti: cti, ix }, 0)), ...P.map(x => copy(x, null)), ...M.map(x => copy(x, null))];
+  const items = [...S.map(x => copy(x, null)), ...cT.pools.C.slice(0, L.C).map(ix => copy({ ti: cti, ix }, 0)), ...P.map(x => copy(x, null)), ...M.map(x => copy(x, null))];
   if (items.length !== NQ) throw new Error('сұрақ саны ' + items.length);
   const cIdx = cT.V.items[cT.pools.C[0]].c;
   return { items, ctx: [cT.V.ctx[cIdx]], ctxTopic: cT.id, picked: T.map(t => ({ id: t.id, vi: t.vi })) };
@@ -487,8 +512,9 @@ function picture(img) {
 }
 function ctxBlock(V, it) {
   if (it.c === null || it.c === undefined) return '';
-  const c = V.ctx[it.c];
-  return `<div class="ctx"><div class="eyebrow">Мәтінді оқып, 26–30-сұрақтарға жауап беріңіз</div>${c.text.map(p => `<p>${esc(p)}</p>`).join('')}${picture(c.img)}</div>`;
+  const c = V.ctx[it.c], nums = V.items.map((x, i) => x.c === it.c ? i + 1 : 0).filter(Boolean);
+  const which = nums.length > 1 ? `${nums[0]}–${nums[nums.length - 1]}-сұрақтарға` : `${nums[0]}-сұраққа`;
+  return `<div class="ctx"><div class="eyebrow">Мәтінді оқып, ${which} жауап беріңіз</div>${c.text.map(p => `<p>${esc(p)}</p>`).join('')}${picture(c.img)}</div>`;
 }
 function optionsHTML(it, sel, o) {
   const perm = o.perm || it.o.map((_, i) => i), multi = it.t === 'm';
@@ -712,7 +738,7 @@ function renderStudent() {
     <details class="more"><summary>Мұғалім тест кодын берді ме?</summary><div style="display:grid;gap:8px;margin-top:8px"><label class="field">Тест коды<input id="tq-in" autocapitalize="none" spellcheck="false" placeholder="TQ-…"></label><div class="err" id="tq-err"></div><button class="btn" type="button" data-act="tq">Тестті ашу</button></div></details>
     </div>
     ${studentBoardHTML()}
-    <div class="box"><h2>Аралас жаттығу</h2><p class="sub">Бірнеше тақырыпты белгілеп, өзіңе 40 сұрақтық аралас тест жаса: 25 бір жауапты, 5 мәтінмен жұмыс, 5 сәйкестендіру, 5 көп жауапты.</p>
+    <div class="box"><h2>Аралас жаттығу</h2><p class="sub">Бірнеше тақырыпты белгілеп, өзіңе 40 сұрақтық аралас тест жаса: бір жауапты, мәтінмен жұмыс, сәйкестендіру және көп жауапты сұрақтар.</p>
       <div class="row"><button class="btn btn-primary" type="button" data-act="builder-practice">Тақырыптарды таңдау</button></div></div>
     <h2 style="font-size:17px;margin:22px 0 10px">Тақырыптар бойынша жаттығу</h2></div>`.replace('<div class="wrap">', '<div class="wrap" style="padding-bottom:0">');
   app.innerHTML = h + bankHTML(true);
@@ -747,7 +773,7 @@ function bankHTML(inline) {
   const G = GRADES.find(x => x.g === S.grade) || GRADES[0];
   const secs = INDEX.filter(x => x.g === G.g);
   let h = `<div class="wrap" style="padding-top:${inline ? 0 : 20}px">${inline ? '' : `<section class="hello"><div class="eyebrow">Кітап нұсқалары</div><h1>Тесттер банкі</h1><p class="sub">Әр тақырыптың 3 нұсқасы, әрқайсысы 40 сұрақ, 25 минут.</p></section>`}
-    <div class="grades" role="group" aria-label="Сынып" style="margin-bottom:10px">${GRADES.map(x => { const n = TOPICS.filter(t => t.g === x.g).length; return `<button class="grade" data-act="grade" data-g="${esc(x.g)}" aria-pressed="${x.g === G.g}"><b>${esc(x.name)}</b><small>${n} тақырып · ${n * 3} нұсқа</small></button>`; }).join('')}</div>
+    <div class="grades" role="group" aria-label="Сынып" style="margin-bottom:10px">${GRADES.map(x => { const n = TOPICS.filter(t => t.g === x.g).length; return `<button class="grade" data-act="grade" data-g="${esc(x.g)}" aria-pressed="${x.g === G.g}"><b>${esc(x.name)}</b><small>${n} тақырып</small></button>`; }).join('')}</div>
     <div class="eyebrow">${esc(G.name)} · ${esc(G.book)}</div>
     <input id="search" class="search" type="search" aria-label="Тақырыпты іздеу" placeholder="Іздеу: нөмірі не атауы" value="${esc(S.filter)}"><div id="banklist">`;
   let any = false;
@@ -781,11 +807,12 @@ function topicPickerHTML() {
 function selSummaryHTML() {
   const ids = [...S.sel].filter(id => TMAP.has(id)).sort((a, b) => TMAP.get(a).ord - TMAP.get(b).ord), k = ids.length;
   if (!k) return '<p class="sub">Тақырып таңдалмаған. Төменнен бір не бірнеше тақырыпты белгілеңіз.</p>';
-  const per = k === 1 ? 'Тест осы тақырыптың бір нұсқасынан құралады.' : `Сұрақтар ${k} тақырыпқа кезекпен бөлінеді (әр тақырыптан шамамен ${Math.max(1, Math.round(35 / k))} сұрақ); мәтінмен жұмыстың 5 сұрағы бір тақырыптың мәтінінен алынады.`;
+  const L = layoutOf(ids);
+  const per = k === 1 ? 'Тест осы тақырыптың бір нұсқасынан құралады.' : `Сұрақтар ${k} тақырыпқа кезекпен бөлінеді (әр тақырыптан шамамен ${Math.max(1, Math.round((NQ - L.C) / k))} сұрақ); мәтінмен жұмыстың ${L.C} сұрағы бір тақырыптың мәтінінен алынады.`;
   return `<div class="chips">${ids.slice(0, 40).map(id => `<button class="chip" type="button" data-unsel="${esc(id)}" aria-label="${esc(tLabel(id))} алып тастау">${esc(tLabel(id))} ✕</button>`).join('')}${k > 40 ? `<span class="chip static">+${k - 40}</span>` : ''}</div>
     <p class="dist">${k} тақырып таңдалды. ${per}</p><div class="row"><button class="linkbtn danger" type="button" data-clearsel="1">Таңдауды тазалау</button></div>`;
 }
-const COMPO_HTML = `<div class="compo">${COMPO.map(([k, n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div><p class="fine">Бір жауаптылардың ішінде кітаптағыдай суретті (карта, сызба) сұрақтар бар.</p>`;
+const compoHTML = ids => { const L = layoutOf(ids); return `<div class="compo">${COMPO.map(([k, l]) => `<div><b>${L[k]}</b><span>${l}</span></div>`).join('')}</div><p class="fine">Бір жауаптылардың ішінде кітаптағыдай суретті (карта, сызба) сұрақтар бар. 7–8-сынып тақырыптарында 25+5+5+5, 9–11-сыныпта 28+3+4+5.</p>`; };
 function studentPickHTML(pool, cur, curCls) {
   const cc = new Set(curCls || []), sel = new Set([...(cur || []), ...pool.filter(s => cc.has(s.cls || '—')).map(s => s.id)]);
   if (!pool.length) return '<p class="sub">Сізге әлі оқушы бекітілмеген. Әкімшіге хабарласыңыз.</p>';
@@ -818,7 +845,7 @@ function renderBuilder() {
   const t0 = now(), due = fromInput(toInput(t0 + 7 * 864e5).slice(0, 11) + '23:59');
   app.innerHTML = `<div class="wrap"><section class="hello"><div class="eyebrow">${practice ? 'Жаттығу' : 'Тапсырма'}</div><h1>Аралас тест жасау</h1>
       <p class="sub">Тақырыптарды белгілеңіз: тест пішімі өзгермейді — ${NQ} сұрақ.</p></section>
-    <div class="box"><h3>Тест құрамы</h3>${COMPO_HTML}<div id="sel-sum">${selSummaryHTML()}</div></div>
+    <div class="box"><h3>Тест құрамы</h3><div id="compo">${compoHTML([...S.sel])}</div><div id="sel-sum">${selSummaryHTML()}</div></div>
     <div class="box"><h3>1. Тақырыптар</h3><div id="tp-wrap">${topicPickerHTML()}</div></div>
     ${practice ? `<div class="box"><div class="row"><button class="btn btn-primary" type="button" id="b-go">Жаттығуды бастау (25 мин)</button><button class="btn btn-ghost" type="button" id="b-back">Артқа</button></div><div class="err" id="b-err"></div></div>` : `
     <div class="box"><h3>2. Баптаулар</h3>
@@ -858,7 +885,7 @@ function renderBuilder() {
     if (!(s.start < s.due)) { err.textContent = 'Жабылу уақыты ашылу уақытынан кейін болуы керек.'; return; }
     const test = { id: newId(), title: s.title, topics: s.ids, seed: rndSeed(), mins: s.mins, per: s.per, sids: s.sids, start: s.start, due: s.due, by: ME.k === 't' ? ME.t.id : 'admin', byName: ME.k === 't' ? ME.t.name : 'Әкімші', created: now() };
     $('b-save').disabled = true;
-    try { await buildMixed(test.topics, test.seed); } catch (e) { err.textContent = 'Тест құралмады: ' + e.message; $('b-save').disabled = false; return; }
+    try { await buildMixed(test.topics, test.seed, false); } catch (e) { err.textContent = 'Тест құралмады: ' + e.message; $('b-save').disabled = false; return; }
     ST.tests.push(test); recordOp({ op: 'test+', test });
     S.sel.clear(); S.justMade = test.id;
     go(homeView()); changed();
@@ -876,6 +903,7 @@ function bindPicker() {
     GRADES.forEach(G => { const e = wrap.querySelector(`[data-gc="${G.g}"]`); if (e) e.textContent = `${TOPICS.filter(t => t.g === G.g && S.sel.has(t.id)).length} таңдалды`; });
     wrap.querySelectorAll('[data-tp]').forEach(i => { i.checked = S.sel.has(i.dataset.tp); });
     $('sel-sum').innerHTML = selSummaryHTML(); bindSum();
+    const cp = $('compo'); if (cp) cp.innerHTML = compoHTML([...S.sel].filter(id => TMAP.has(id)));
   };
   const bindSum = () => {
     $('sel-sum').querySelectorAll('[data-unsel]').forEach(b => b.onclick = () => { S.sel.delete(b.dataset.unsel); refresh(); });
@@ -1007,7 +1035,7 @@ async function showTestResults(t) {
   const by = new Map();
   for (const { s, r } of done) {
     try {
-      const V = await buildMixed(t.topics, seedFor(t, s.id)), ok = unmask(r.m);
+      const V = await buildMixed(t.topics, seedFor(t, s.id), false), ok = unmask(r.m);
       V.items.forEach((it, i) => { const x = by.get(it.tp) || { n: 0, ok: 0 }; x.n++; if (ok[i]) x.ok++; by.set(it.tp, x); });
     } catch (e) {}
   }
@@ -1031,7 +1059,6 @@ function studentsTableHTML(list) {
 
 // ------------------------------------------------------------ көшбасшылар тақтасы және статистикалық талдау
 // Барлық есеп осы бетте, тіркелген нәтижелерден автоматты жасалады (сыртқы қызметсіз).
-const KINDS = [['Бір жауапты', 0, 25], ['Мәтінмен жұмыс', 25, 30], ['Сәйкестендіру', 30, 35], ['Көп жауапты', 35, 40]];
 const grade5 = sc => sc >= 34 ? 5 : sc >= 26 ? 4 : sc >= 16 ? 3 : 2;            // 85% · 65% · 40%
 const GRADE_TXT = { 5: '85–100%', 4: '65–84%', 3: '40–64%', 2: '0–39%' };
 const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -1120,7 +1147,10 @@ function conclusionsHTML(D, st) {
 function boardStats(D) {
   const scores = D.res.map(r => r.sc), gr = { 5: 0, 4: 0, 3: 0, 2: 0 }; scores.forEach(s => gr[grade5(s)]++);
   const n = scores.length, usp = pc(n - gr[2], n), qual = pc(gr[5] + gr[4], n);
-  const kinds = KINDS.map(([l, a, b]) => { let ok = 0, all = 0; D.res.forEach(r => { const u = unmask(r.m); for (let i = a; i < b; i++) { all++; if (u[i]) ok++; } }); return { l, p: pc(ok, all), q: b - a }; });
+  // әр нәтиженің тест құрамы өз тақырыптарынан есептеледі (7–8 және 9–11 тақырыптарында бөлім шекаралары әртүрлі)
+  const acc = kindRanges([]).map(([l]) => ({ l, ok: 0, all: 0 }));
+  D.res.forEach(r => { const t = testById(r.tid), u = unmask(r.m); kindRanges(t ? t.topics : []).forEach(([, a, b], k) => { for (let i = a; i < b; i++) { acc[k].all++; if (u[i]) acc[k].ok++; } }); });
+  const kinds = acc.filter(x => x.all).map(x => ({ l: x.l, p: pc(x.ok, x.all), q: Math.round(x.all / n) }));
   const byCls = classes(D.studs).map(c => { const ids = new Set(D.studs.filter(s => (s.cls || '—') === c).map(s => s.id)), sc = D.res.filter(r => ids.has(r.sid)).map(r => r.sc); return { c, n: sc.length, k: ids.size, p: pc(meanOf(sc), NQ), md: medianOf(sc), u: pc(sc.filter(s => s >= 16).length, sc.length), q: pc(sc.filter(s => s >= 26).length, sc.length) }; }).filter(x => x.n).sort((a, b) => b.p - a.p);
   const rush = D.res.filter(r => { const t = testById(r.tid); return t && r.d < (t.mins || 25) * 15 && r.sc < 16; }).length;
   return { scores, gr, usp, qual, kinds, cls: byCls, rush, part: D.rows.filter(x => x.n).length };
@@ -1152,7 +1182,7 @@ async function fillTopics(D, token) {
   const by = new Map();
   for (const r of D.res) {
     let arr = TOPIC_CACHE.get(r.k);
-    if (!arr) { const t = testById(r.tid); if (!t) continue; try { const V = await buildMixed(t.topics, seedFor(t, r.sid)), ok = unmask(r.m); arr = V.items.map((it, i) => [it.tp, ok[i]]); TOPIC_CACHE.set(r.k, arr); } catch (e) { continue; } }
+    if (!arr) { const t = testById(r.tid); if (!t) continue; try { const V = await buildMixed(t.topics, seedFor(t, r.sid), false), ok = unmask(r.m); arr = V.items.map((it, i) => [it.tp, ok[i]]); TOPIC_CACHE.set(r.k, arr); } catch (e) { continue; } }
     arr.forEach(([tp, ok]) => { const x = by.get(tp) || { n: 0, ok: 0 }; x.n++; if (ok) x.ok++; by.set(tp, x); });
   }
   const el = $('bd-topics'); if (!el || token !== boardToken) return;
@@ -1194,7 +1224,7 @@ function renderTeacher() {
   app.innerHTML = `<div class="wrap wide"><section class="hello"><div class="eyebrow">Мұғалім</div><h1>${esc(t.name)}</h1>
       <p class="sub">${studs.length} оқушы · ${mine.length} тест · ${res.length} тіркелген нәтиже. ${canPublish ? 'Өзгерістер бірден сақталады.' : 'Жасаған тестіңізді оқушыларға «Тест коды» арқылы бірден беруге болады; барлығына көрінуі үшін «Әкімшіге код» жібересіз.'}</p></section>
     ${saveNotice ? `<div class="notice ${/орындалмады/.test(saveNotice) ? 'bad' : 'ok'}" style="margin-bottom:14px">${esc(saveNotice)}</div>` : ''}
-    <div class="box"><h2>Аралас тест</h2><p class="sub">Бірнеше тақырыпты белгілеп, өз оқушыларыңызға ${NQ} сұрақтық тест беріңіз: 25 бір жауапты, 5 мәтінмен жұмыс, 5 сәйкестендіру, 5 көп жауапты.</p>
+    <div class="box"><h2>Аралас тест</h2><p class="sub">Бірнеше тақырыпты белгілеп, өз оқушыларыңызға ${NQ} сұрақтық тест беріңіз: бір жауапты, мәтінмен жұмыс, сәйкестендіру және көп жауапты сұрақтар.</p>
       <div class="row"><button class="btn btn-primary" type="button" data-act="builder">Аралас тест жасау</button></div></div>
     <div class="box"><h2>Көшбасшылар тақтасы</h2><p class="sub">Оқушыларыңыздың рейтингі және нәтижелердің автоматты статистикалық талдауы: орташа, медиана, үлгерім, сапа, сыныптар мен тақырыптар бойынша.${res.length ? '' : ' Нәтиже кодтарын енгізгенде толады.'}</p>
       <div class="row"><button class="btn btn-primary" type="button" data-act="board">Тақтаны ашу</button></div></div>

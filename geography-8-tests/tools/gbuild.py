@@ -79,8 +79,12 @@ def validate(secs, figs):
                     probs.append(f'{where}: құрылым {len(singles)}?/{len(ctx)}~/{kinds.count("match")}&/{kinds.count("multi")}*')
                 elif kinds.index('context') != 25:
                     probs.append(f'{where}: контекст 25-сұрақтан кейін тұруы керек')
+                k0 = kinds.index('context') if 'context' in kinds else -1
+                in_ctx = {id(i) for i in v['items'][k0 + 1:k0 + 6]} if k0 >= 0 else set()
                 for i in v['items']:
                     q = i.get('q', '')
+                    if id(i) in in_ctx:   # мәтінмен жұмыс: «мәтін бойынша» беттегі мәтінге сілтейді
+                        q = re.sub(r'^\s*мәтін(де|ге)?\b|мәтін\s*(бойынша|сәйкес)', '', q, flags=re.I)
                     if FORBIDDEN.match(q) or ANYWHERE.search(q):
                         probs.append(f'{where} жол {i["line"]}: дереккөзге сілтеме (оқулық/кітап/құжат бойынша): {q[:40]}')
                     if i.get('img') and not os.path.exists(os.path.join(figs, i['img'] + '.png')):

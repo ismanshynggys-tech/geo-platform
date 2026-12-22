@@ -187,9 +187,12 @@ def build(out, state_path=None):
         nimg += k
         for title, file, topics in secs:
             os.makedirs(os.path.join(site, os.path.dirname(file)), exist_ok=True)
+            body = json.dumps(topics, ensure_ascii=False, separators=(',', ':'))
             with open(os.path.join(site, file), 'w', encoding='utf-8') as f:
-                json.dump(topics, f, ensure_ascii=False, separators=(',', ':'))
-            index.append({'g': G['g'], 'sec': title, 'file': file,
+                f.write(body)
+            # мазмұн хэші сұрауда: сұрақтар өзгерсе, браузер ескі көшірмені кэштен алмайды
+            h = hashlib.sha256(body.encode()).hexdigest()[:8]
+            index.append({'g': G['g'], 'sec': title, 'file': f'{file}?h={h}',
                           'topics': [{'id': t['id'], 'n': t['n'], 'title': t['title'], 'k': t['k']} for t in topics]})
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     grades = [{'g': G['g'], 'name': G['name'], 'book': G['book']} for G in GRADES]
